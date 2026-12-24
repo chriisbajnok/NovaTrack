@@ -40,7 +40,7 @@ partial class Nova {
     long nextSensor,introStart=-1,gpuUntil;
     bool suppressDiscord,sensing,discordManual,released,skipIntro,forceIntro;
     int[] previewPixels;
-    string screenName="Kapcsolódás";
+    string screenName="Connecting";
     async void Sensors(){
         sensing=true;
         try{var enabled=settings.Discord;readings=await Task.Run(()=>MonitorData.Read(enabled));}
@@ -72,14 +72,14 @@ partial class Nova {
         long age=intro?Now-introStart:-1;
         if(age>=Oled.IntroMs){skipIntro=true;forceIntro=false;return false;}
         if(!intro&&screenName=="GPU"&&active&&Now-sent<750)return true;
-        screenName=intro?"Indítás":"GPU";
+        screenName=intro?"Startup":"GPU";
         var data=Oled.Heights.ToDictionary(h=>$"image-data-128x{h}",h=>Oled.Special(h,age,settings.Name,readings.Gpu));
         await ShowFrame(data);last=null;previous=null;
 
         return true;
     }
     async Task ShowFrame(Dictionary<string,int[]> images){
-        if(settings.Shift&&screenName!="Indítás"){
+        if(settings.Shift&&screenName!="Startup"){
             int[] shifts={0,1,1,0,-1,-1,0,1,-1};
             int phase=(int)(Now/60000%9);
             foreach(var key in images.Keys.ToArray())images[key]=Oled.Shift(images[key],shifts[phase],shifts[(phase+3)%9]);

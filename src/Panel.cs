@@ -35,35 +35,35 @@ partial class Nova {
         };
         LabelAt("NVIDIA GPU",434,89,255,19,12,muted,true);
         var gpu=LabelAt("—",431,107,250,48,34,Color.White,true);
-        var gpuButton=ButtonAt("Hőfok a dokkolón",434,162,254,ShowGpu,true);
-        LabelAt(shortcut?.Active==true?"Ctrl + Alt + G   ·   15 másodperc":"Kézi nézet   ·   15 másodperc",434,200,260,25,13,muted);
-        var dc=ButtonAt("Átadás a Discordnak",434,241,254,()=>{
+        var gpuButton=ButtonAt("Show GPU on dock",434,162,254,ShowGpu,true);
+        LabelAt(shortcut?.Active==true?"Ctrl + Alt + G   ·   15 seconds":"Manual view   ·   15 seconds",434,200,260,25,13,muted);
+        var dc=ButtonAt("Switch to Discord",434,241,254,()=>{
             suppressDiscord=released;discordManual=!released;gpuUntil=0;skipIntro=true;sent=0;demo=0;
         });
         var current=LabelAt("",25,290,662,28,14,muted);
-        LabelAt("KIJELZŐ",25,335,290,20,12,mint,true);
-        LabelAt("INDÍTÁS ÉS VEZÉRLÉS",362,335,316,20,12,mint,true);
-        Toggle("Hőfok és óra váltogatása",25,359,settings.Rotate,x=>settings.Rotate=x);
-        Toggle("OLED-képponteltolás",25,392,settings.Shift,x=>settings.Shift=x);
-        Toggle("Discord elsőbbsége híváskor",25,425,settings.Discord,x=>{settings.Discord=x;nextSensor=0;});
+        LabelAt("DISPLAY",25,335,290,20,12,mint,true);
+        LabelAt("STARTUP AND CONTROLS",362,335,316,20,12,mint,true);
+        Toggle("Alternate clock and GPU temperature",25,359,settings.Rotate,x=>settings.Rotate=x);
+        Toggle("OLED pixel shift",25,392,settings.Shift,x=>settings.Shift=x);
+        Toggle("Give Discord priority during calls",25,425,settings.Discord,x=>{settings.Discord=x;nextSensor=0;});
         var bridge=LabelAt("",25,461,330,51,13,muted);
-        Toggle("Indítási animáció",362,359,settings.Intro,x=>settings.Intro=x);
+        Toggle("Startup animation",362,359,settings.Intro,x=>settings.Intro=x);
         var input=new TextBox{Text=settings.Name,Bounds=new Rectangle(365,398,180,29),MaxLength=14,BackColor=tile,ForeColor=Color.White,Font=new Font("Segoe UI",16,GraphicsUnit.Pixel),BorderStyle=BorderStyle.FixedSingle};
         form.Controls.Add(input);
         input.TextChanged+=(_,_)=>{settings.Name=string.IsNullOrWhiteSpace(input.Text)?"NovaTrack":input.Text.Trim();settings.Save();};
-        ButtonAt("Lejátszás",557,392,131,Replay);
-        Toggle("Hőfok tekeréssel (kísérleti)",362,437,settings.Wheel,x=>dial.Enabled=settings.Wheel=x);
-        LabelAt("Hangerő módban két gyors le–fel pár,\negyenként egy fokozattal.",365,471,322,48,13,muted);
+        ButtonAt("Replay",557,392,131,Replay);
+        Toggle("Show GPU with dial (experimental)",362,437,settings.Wheel,x=>dial.Enabled=settings.Wheel=x);
+        LabelAt("In volume mode, turn down one notch,\nthen back up. Repeat once quickly.",365,471,322,48,13,muted);
         var refresh=new System.Windows.Forms.Timer{Interval=120};
         void Update(){
             preview.Invalidate();
-            state.Text=bound?"●  "+screenName:"○  Várakozás a GG-re";
-            current.Text=song==null?"Nincs aktív szám":song.Title+"   /   "+song.Artist;
+            state.Text=bound?"●  "+screenName:"○  Waiting for GG";
+            current.Text=song==null?"No active track":song.Title+"   /   "+song.Artist;
             gpu.Text=Readings.Degrees(readings.Gpu);
             dc.Enabled=readings.Bridge||released;
-            dc.Text=released?"Vissza a NovaTrackhez":"Átadás a Discordnak";
-            gpuButton.Text=Now<gpuUntil?"Vissza a lejátszóhoz":"Hőfok a dokkolón";
-            bridge.Text=readings.Bridge?(readings.Call&&released?"Discord-mikrofon aktív · GG elsőbbség":"A GG Discord-modulja fut.\nA beszélők nevét a GG jelenítheti meg."):"A Discord-modul nem fut.\nGG → Engine → Apps → Discord";
+            dc.Text=released?"Back to NovaTrack":"Switch to Discord";
+            gpuButton.Text=Now<gpuUntil?"Back to player":"Show GPU on dock";
+            bridge.Text=readings.Bridge?(readings.Call&&released?"Discord mic active · GG has priority":"GG Discord integration is running.\nGG can display speaker names."):"Discord integration is off.\nGG → Engine → Apps → Discord";
         }
         refresh.Tick+=(_,_)=>Update();
         form.FormClosed+=(_,_)=>{refresh.Dispose();panel=null;};

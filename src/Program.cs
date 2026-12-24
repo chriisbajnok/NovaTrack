@@ -10,7 +10,7 @@ partial class Nova : ApplicationContext {
     const string game="NOVATRACK", evt="TRACK";
     readonly HttpClient http=new(new HttpClientHandler{UseProxy=false,AllowAutoRedirect=false}){Timeout=TimeSpan.FromSeconds(12)};
     readonly NotifyIcon tray=new(){Icon=SystemIcons.Application,Text="NovaTrack"};
-    readonly ToolStripMenuItem status=new("Indulás…"){Enabled=false};
+    readonly ToolStripMenuItem status=new("Starting…"){Enabled=false};
     readonly System.Windows.Forms.Timer timer=new(){Interval=90};
     Manager manager;
     record Song(string Title,string Artist);
@@ -85,7 +85,7 @@ partial class Nova : ApplicationContext {
                 await Artwork(string.Join("\n",s.SourceAppUserModelId,t,a,m.AlbumTitle),m.Thumbnail);
                 Timeline(s);
                 if(idle){speed=0;position=s.GetTimelineProperties().Position.TotalSeconds-s.GetTimelineProperties().StartTime.TotalSeconds;}
-                return new(t,a==""?"Lejátszás":a);
+                return new(t,a==""?"Now playing":a);
             } catch {}
         }
         if(HoldTrack())return song;
@@ -126,15 +126,15 @@ partial class Nova : ApplicationContext {
         }
         if(track==null){
             
-            active=false;last=null;screenName="Gyári kijelző";previewPixels=null;return;
+            active=false;last=null;screenName="Default display";previewPixels=null;return;
         }
         if(last!=track){start=Now;last=track;}
-        var label=track.Artist=="Lejátszás"?track.Title:track.Title+"  -  "+track.Artist;
+        var label=track.Artist=="Now playing"?track.Title:track.Title+"  -  "+track.Artist;
         var title=Scroll(label,16,Now-start);
         double total=track==sample?225:duration;
         double pos=Math.Clamp(track==sample?82+(Now-start)/1000d:position+(Now-anchor)*speed/1000d,0,total);
         int progress=total>0?(int)(100*pos/total):0;
-        var time=total>0?(remaining?"-"+Clock(Math.Ceiling(total-pos)):Clock(pos))+" / "+Clock(total):"Lejátszás";
+        var time=total>0?(remaining?"-"+Clock(Math.Ceiling(total-pos)):Clock(pos))+" / "+Clock(total):"Now playing";
         if(total>=3600)time=time.Replace(" ","");
         timeText=time;
         
@@ -146,16 +146,16 @@ partial class Nova : ApplicationContext {
             string right=total>0?Clock(total):"";
             long elapsed=Now-start;
             var display=BuildDisplay(track);
-            screenName=track==idleScreen?"Óra":paused&&track!=sample?"Szünet":"Lejátszó";
+            screenName=track==idleScreen?"Clock":paused&&track!=sample?"Paused":"Player";
             var images=Oled.Heights.ToDictionary(h=>$"image-data-128x{h}",h=>Oled.Render(h,track.Title,track.Artist,left,right,total>0?pos/total:0,elapsed,paused:paused&&track!=sample,cover:track!=sample?Art(h):null,display:display));
             await ShowFrame(images);previous=frame;return;
         }
-        previewPixels=null;screenName="Szöveges nézet";
+        previewPixels=null;screenName="Text view";
         await Post("game_event",new{game,@event=evt,data=new{value=++counter%10000,frame=payload}});
         previous=frame;sent=Now;active=true;
     }
     Song previous;
-    static readonly Song sample=new("NovaTrack","OLED teszt");
+    static readonly Song sample=new("NovaTrack","OLED test");
     void State(string s){
         status.Text=s.Replace("&","&&");
         tray.Text="NovaTrack • "+(s.Length>46?s[..46]+"…":s);
@@ -170,15 +170,15 @@ partial class Nova : ApplicationContext {
         try{
             if(Now>=nextRead){
                 try{song=await Read();}catch{manager=null;if(!HoldTrack()){song=null;target=null;paused=false;}}
-                sourceLabel.Text=song==null?"Nincs lejátszás":source;
+                sourceLabel.Text=song==null?"Nothing playing":source;
                 nextRead=Now+(holding?150:450);
             }
             RefreshButtons();
             var track=Now<demo?sample:paused&&Now>=pauseUntil?null:song;
             await Send(track);
-            timer.Interval=screenName=="Indítás"?48:90;
-            State(song==null?"Lejátszásra vár":(paused?"Szünet • ":"")+Scroll(song.Title,44,0)+"  /  "+Scroll(song.Artist,32,0)+(track==song?"   "+timeText:""));
-        }catch{bound=false;retry=Now+3000;State("GG nem elérhető • újrapróbálkozás");}
+            timer.Interval=screenName=="Startup"?48:90;
+            State(song==null?"Waiting for playback":(paused?"Paused • ":"")+Scroll(song.Title,44,0)+"  /  "+Scroll(song.Artist,32,0)+(track==song?"   "+timeText:""));
+        }catch{bound=false;retry=Now+3000;State("GG unavailable • retrying");}
         finally{busy=false;}
     }
     async void Quit(object sender,EventArgs e){
@@ -189,10 +189,10 @@ partial class Nova : ApplicationContext {
     }
     Nova(){
         var menu=new ContextMenuStrip();
-        menu.Items.Add("NovaTrack megnyitása",null,(_,_)=>OpenPanel());
-        menu.Items.Add("GPU-hőmérséklet",null,(_,_)=>ShowGpu());
+        menu.Items.Add("Open NovaTrack",null,(_,_)=>OpenPanel());
+        menu.Items.Add("GPU temperature",null,(_,_)=>ShowGpu());
         menu.Items.Add(status); AddControls(menu);AddOptions(menu);
-        var art=new ToolStripMenuItem("Borító a grafikus nézetben"){Checked=showCover,CheckOnClick=true};
+        var art=new ToolStripMenuItem("Show cover art in graphical view"){Checked=showCover,CheckOnClick=true};
         art.CheckedChanged+=(_,_)=>{
             showCover=art.Checked;nextRead=0;
             try{
@@ -201,7 +201,7 @@ partial class Nova : ApplicationContext {
             }catch{}
         };
         menu.Items.Add(art);
-        var bigArt=new ToolStripMenuItem("Nagy borító"){Checked=largeArt,CheckOnClick=true,Enabled=showCover};
+        var bigArt=new ToolStripMenuItem("Large cover art"){Checked=largeArt,CheckOnClick=true,Enabled=showCover};
         art.CheckedChanged+=(_,_)=>bigArt.Enabled=showCover;
         bigArt.CheckedChanged+=(_,_)=>{
             largeArt=bigArt.Checked;
@@ -211,10 +211,10 @@ partial class Nova : ApplicationContext {
             }catch{}
         };
         menu.Items.Add(bigArt);
-        var rem=new ToolStripMenuItem("Hátralévő idő"){CheckOnClick=true};
+        var rem=new ToolStripMenuItem("Show remaining time"){CheckOnClick=true};
         rem.CheckedChanged+=(_,_)=>{remaining=rem.Checked;previous=null;};
         menu.Items.Add(rem);
-        var choices=new[]{"Grafikus lejátszó","Klasszikus","Két sor, sáv nélkül"}.Select(label=>new ToolStripMenuItem(label)).ToArray();
+        var choices=new[]{"Graphical player","Classic","Two lines without progress bar"}.Select(label=>new ToolStripMenuItem(label)).ToArray();
         foreach(var choice in choices){
             choice.Checked=choice==choices[view];
             choice.Click+=(_,_)=>{
@@ -225,8 +225,8 @@ partial class Nova : ApplicationContext {
             };
             menu.Items.Add(choice);
         }
-                menu.Items.Add("Kijelzőteszt (10 mp)",null,(_,_)=>demo=Now+10000);
-        menu.Items.Add("Kilépés",null,Quit);
+                menu.Items.Add("Test display (10 seconds)",null,(_,_)=>demo=Now+10000);
+        menu.Items.Add("Exit",null,Quit);
         tray.ContextMenuStrip=menu;
         tray.Visible=true;
         timer.Tick+=Tick;timer.Start();
@@ -239,7 +239,7 @@ partial class Nova : ApplicationContext {
                 n.readings=MonitorData.Read(false);
 
                 n.Replay();await n.Send(null);
-                if(n.screenName!="Indítás")throw new Exception();
+                if(n.screenName!="Startup")throw new Exception();
                 n.ShowGpu();await n.Send(null);
                 if(n.screenName!="GPU")throw new Exception();
                 n.ShowGpu();n.readings=new(36,true,true);n.settings.Discord=true;
@@ -259,14 +259,14 @@ partial class Nova : ApplicationContext {
             Task.Run(async()=>{
                 var s=await n.Read();
                 foreach(int h in Oled.Heights){
-                    var bits=Oled.Render(h,"Éjféli járat","NovaTrack","1:23","3:45",83d/225,240,true,cover:n.Art(h));
+                    var bits=Oled.Render(h,"Night Ride","NovaTrack","1:23","3:45",83d/225,240,true,cover:n.Art(h));
                     if(bits.Length!=16*h)throw new Exception();
                 }
                 File.WriteAllText("art-test.txt",$"player={s!=null}, cover={n.cover!=null}");
             }).GetAwaiter().GetResult();return;
         }
         if(args.Contains("--preview")){
-            foreach(var h in Oled.Heights)Oled.Render(h,"Éjféli járat","NovaTrack","1:23","3:45",83d/225,240,true);
+            foreach(var h in Oled.Heights)Oled.Render(h,"Night Ride","NovaTrack","1:23","3:45",83d/225,240,true);
             return;
         }
         if(args.Contains("--check")){
@@ -282,7 +282,7 @@ partial class Nova : ApplicationContext {
                 string info=n.timeText;
                 await Task.Delay(1300);
                 await n.Send(s);
-                if(Scroll("1234567890123456Ő",16,2200)!="234567890123456Ő")throw new Exception();
+                if(Scroll("1234567890123456\u0150",16,2200)!="234567890123456\u0150")throw new Exception();
                 File.WriteAllText("check.txt",$"art={n.cover!=null} prev={n.prevButton.Enabled} toggle={n.playButton.Enabled} next={n.nextButton.Enabled} stop={n.stopButton.Enabled} "+info+" -> "+n.timeText+" GG OK, scroll OK, sessions="+n.manager.GetSessions().Count+", playing="+(s!=null));
             }).GetAwaiter().GetResult();return;
         }
@@ -296,16 +296,3 @@ partial class Nova : ApplicationContext {
         }
     }
 }
-
-
-
-
-
-
-
-
-
-
-
-
-

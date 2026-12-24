@@ -8,7 +8,7 @@ static partial class Oled {
         {"datas",new[]{new Dictionary<string,object>{{"has-text",false},{"image-data",new int[16*height]}}}}
     };
     public static int[] Render(int h,string title,string artist,string left,string right,double fraction,long elapsed,bool preview=false,bool paused=false,Bitmap cover=null,Display display=null){
-        display??=new Display("Lejátszó",false);
+        display??=new Display("Player",false);
         if(cover==null||display.Idle||paused)return LiveFrame(h,title,artist,left,right,fraction,elapsed,paused,display,preview);
         using var bmp=new Bitmap(128,h);
         using var g=Graphics.FromImage(bmp);
@@ -79,11 +79,3 @@ static partial class Oled {
         return data;
     }
 }
-
-
-
-
-
-
-
-

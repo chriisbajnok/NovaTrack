@@ -1,62 +1,50 @@
 # NovaTrack
 
-Windows-alkalmazás a SteelSeries Arctis Nova Pro Wireless dokkoló OLED-kijelzőjéhez. A szám címe, előadója és lejátszási ideje közvetlenül a Windows médiavezérlőjéből érkezik. A böngészős lejátszók akkor működnek, ha megosztják ezeket az adatokat a Windowszal.
+See what’s playing on the OLED display of your SteelSeries Arctis Nova Pro Wireless base station. NovaTrack shows the track title, artist, and playback progress using media information shared with Windows. It works with desktop and browser players that publish this information, including Spotify and YouTube Music.
 
-![A lejátszó OLED-előnézete mintaadatokkal](docs/player.png)
+![OLED preview showing Night Ride by NovaTrack, 1 minute and 23 seconds into the track](docs/player.png)
 
-## Letöltés és indítás
+## Install
 
-1. Töltsd le a [legújabb Windows-csomagot](https://github.com/chriisbajnok/NovaTrack/releases/latest) és csomagold ki egy írható mappába.
-2. Szükséges a [SteelSeries GG](https://steelseries.com/gg) és a [.NET 10 Desktop Runtime x64](https://dotnet.microsoft.com/download/dotnet/10). A program 64 bites Windows 10 2004 vagy újabb rendszert céloz.
-3. Indítsd el a GG-t, majd a NovaTrack.exe-t. Bal kattintással a tálcaikonon megnyílik a beállítópanel. A kiadás nincs digitálisan aláírva.
+1. Install [SteelSeries GG](https://steelseries.com/gg) and the [.NET 10 Desktop Runtime for Windows x64](https://dotnet.microsoft.com/download/dotnet/10). NovaTrack targets 64-bit Windows 10 version 2004 or later.
+2. Download the Windows ZIP from the [latest release](https://github.com/chriisbajnok/NovaTrack/releases/latest). Extract it to a folder where you can save settings.
+3. Connect the base station, start SteelSeries GG, then run **NovaTrack.exe**. The executable is unsigned.
 
-A NovaTrack független projekt. A dokkoló firmware-ét nem módosítja. A beállításokat az alkalmazás mappájában tárolja. Ha automatikus indítást szeretnél, a Windows indítópultjába a futtatható fájl parancsikonját tedd.
+Left-click the system tray icon to open the control panel. Right-click it for playback controls, display options, and **Exit**. Closing the panel keeps NovaTrack running. To launch it at sign-in, place a shortcut to NovaTrack.exe in the folder opened by pressing **Win + R** and entering `shell:startup`.
 
-## Fordítás forrásból
+## Customize the display
 
+| Feature | How it works |
+| --- | --- |
+| Player | Choose **Graphical player**, **Classic**, or **Two lines without progress bar** from the tray menu. Use **Test display** to check the connection. |
+| Cover art | Choose **Show cover art in graphical view** for a monochrome thumbnail. Turn off **Large cover art** to make more room for text. |
+| Source icons | If Windows identifies YouTube Music only as a browser, **Use YouTube Music icon for browsers** applies that icon to all browser playback. |
+| Startup animation | Enter up to 14 characters in the panel and select **Replay** to preview the 7.6-second animation. |
+| Idle clock | After 12 seconds on the pause screen, the graphical view switches to the clock. Disable **Show clock when idle** to return control to the base station instead. |
+| OLED pixel shift | Moves the graphic by up to one pixel each minute to distribute wear. This cannot guarantee protection against burn-in. |
 
-A futtatáshoz Windows és .NET 10 Desktop Runtime (x64) szükséges. A fordításhoz .NET 10 SDK kell. Frissítés előtt lépj ki a tálcaikon menüjéből, majd a projekt gyökérmappájában futtasd a következő parancsot.
+Playback commands depend on the active player. Unsupported commands appear dimmed. During track changes, NovaTrack keeps the previous title visible for up to two seconds, or four seconds after a skip from the tray. Selecting **Pause** directly bypasses this delay.
 
-```powershell
-dotnet publish .\src\NovaTrack.csproj -c Release -o . -p:DebugType=None
-```
+## GPU temperature
 
-## OLED-nézetek
+Press **Ctrl + Alt + G** or select **Show GPU on dock** to display the first NVIDIA GPU’s temperature for 15 seconds. Repeat to return early. A dash means no reading is available. If idle rotation is enabled, the clock appears for 13 seconds and the GPU temperature for seven.
 
-Jobb kattintás a tálcaikonon → Grafikus lejátszó, Klasszikus vagy Két sor, sáv nélkül. A választást a view.txt tárolja. Ha a GG nem jeleníti meg a grafikát, válaszd a Klasszikus nézetet.
-
-## Zenevezérlés
-
-Kattints a NovaTrack tálcaikonjára jobb egérgombbal. Az Előző szám, Szünet / Lejátszás, Következő szám és Leállítás parancsok az aktuális Windows-médialejátszóra hatnak. A szürke parancsokat a lejátszó nem kínálja fel. Szünetkor a grafikus nézet 12 másodpercig pulzáló szünetikont mutat, majd órára vált. Ha az „Óra üresjáratban” ki van kapcsolva, ekkor visszaadja a kijelzőt a dokkolónak.
-
-## Borító
-
-A Grafikus lejátszó a Windows médiavezérlőjéből kapott képet középen négyzetesre vágja, majd fekete-fehérben jeleníti meg. Ha nincs kép, a lejátszás ikonja marad. A tálcaikon menüjében a „Borító a grafikus nézetben” kapcsolóval rejtheted el.
-
-A „Nagy borító” alapból aktív. A kép a kijelző teljes magasságát kitölti. Kikapcsoláskor több hely jut a címnek. Az alkalmazás mindkét mérethez közvetlenül a lejátszó által átadott képből készít élesített, fekete-fehér változatot.
-
-
-## Élő grafikus nézet
-
-Hagyd kikapcsolva a borítót a teljes grafikus nézethez. Az új cím jobbról csúszik be. A forrásikon a Windows által közölt alkalmazás alapján jelenik meg. Ha a böngésző nem azonosítja külön a YouTube Musicot, a „YouTube Music ikon böngészőhöz” minden böngészős lejátszásnál ezt az ikont mutatja.
-
-Az egyszerű idősáv jelölője a szám lejátszási helyzetét követi. Rövid megszakításkor az előző szám marad a kijelzőn legfeljebb két másodpercig, a tálcáról indított számváltáskor legfeljebb négy másodpercig. Az új szám azonnal megjelenik, amint a Windows jelzi a lejátszását. A tálca Szünet gombjára ez a várakozás nem vonatkozik.
-
-
-## Windows-panel és indítás
-
-Bal kattintással a tálcaikonon megnyílik az élő előnézet és a beállítópanel. A már futó NovaTrack.exe újbóli elindítása is a panelt nyitja meg. Az ablak bezárása után az app a tálcán fut tovább. A jobb gombos menüben található a Kilépés.
-
-A 7,6 másodperces indítóanimációban egy gyűrűs bolygó képpontjaiból áll össze a beállított felirat. A felirat legfeljebb 14 karakter lehet. A Lejátszás gomb újra megmutatja az animációt. A grafikus nézet képe percenként legfeljebb egy képponttal tér el az eredeti helyétől az egyenletesebb használat érdekében. Ez nem garantálja a beégés elkerülését.
-
-## GPU a dokkolón
-
-A Ctrl + Alt + G billentyűkombináció vagy a Hőfok a dokkolón gomb 15 másodpercre megmutatja az első NVIDIA GPU hőmérsékletét. Ugyanígy visszaválthatsz. A mérés az NVIDIA illesztőprogramját használja. Ha nincs adat, vonal jelenik meg. A grafikus nézetben üresjáratkor az óra 13, a GPU 7 másodpercig látható. A váltogatás kikapcsolható.
-
-A gyári menü változatlan. A Hőfok tekeréssel kapcsoló kísérleti és alapból ki van kapcsolva. Ha engedélyezed, hangerő módban két gyors le–fel párt próbálj, mindig pontosan egy fokozattal. A mozdulat közben a gyári hangerő ténylegesen változik. A funkcióhoz a dokkolónak el kell küldenie az egyes hangerőértékeket USB-n. ChatMix módban nem működik.
+**Show GPU with dial** is experimental and off by default. In volume mode, turn the dial down one step and back up, then repeat quickly. This briefly changes the actual volume and requires the dock to report each step over USB. It does not work in ChatMix mode.
 
 ## Discord
 
-A SteelSeries GG → Engine → Apps → Discord modulban állítható be, hogy milyen értesítések kerüljenek az OLED-re. A NovaTrack csak átadja a kijelzőt a GG-nek. A modul futása önmagában nem igazolja a Discord engedélyezését vagy az OLED-események beállítását.
+Configure OLED notifications in **SteelSeries GG → Engine → Apps → Discord**. NovaTrack can give GG control of the display during a call. GG handles speaker names and other notifications. If no alert is active, the dock may show its standard screen.
 
-A Discord elsőbbsége híváskor beállítással a Windowsban aktív Discord mikrofon-munkamenet hatására az alkalmazás szünetelteti a saját kijelzését. A mikrofonteszt is kiválthatja, a néma vagy csak hallgatott hívást esetleg nem érzékeli. A funkció nem rögzít hangot. Az Átadás a Discordnak gombbal kézzel is átválthatsz. Ha a GG éppen nem küld értesítést, a dokkoló gyári képe jelenhet meg.
+Automatic handoff checks whether Discord has an active Windows microphone session. A microphone test may trigger it, and listen-only calls may go undetected. NovaTrack does not record audio. Use **Switch to Discord** or **Back to NovaTrack** for manual control.
+
+## Build from source
+
+Install the .NET 10 SDK on Windows. From the repository root, run the following command in PowerShell.
+
+```powershell
+dotnet publish .\src\NovaTrack.csproj -c Release -o .\work\publish -p:DebugType=None
+```
+
+Run `work\publish\NovaTrack.exe` to start the app. Use `--live-test` from a writable test directory to check playback transitions and render sample OLED frames.
+
+NovaTrack is an independent project. It uses the local GameSense interface and does not modify the dock firmware. Settings are stored alongside the executable. Third-party notices are in [notices](notices).

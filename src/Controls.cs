@@ -5,8 +5,8 @@ partial class Nova {
     Session target;
     bool paused, executing;
     long pauseUntil;
-    readonly ToolStripMenuItem prevButton=new("⏮   Előző szám"), playButton=new("▶   Lejátszás"),
-        nextButton=new("⏭   Következő szám"), stopButton=new("■   Leállítás");
+    readonly ToolStripMenuItem prevButton=new("⏮   Previous track"), playButton=new("▶   Play"),
+        nextButton=new("⏭   Next track"), stopButton=new("■   Stop");
     void AddControls(ContextMenuStrip menu){
         menu.Items.Add(new ToolStripSeparator());
         menu.Items.AddRange(new ToolStripItem[]{prevButton,playButton,nextButton,stopButton,new ToolStripSeparator()});
@@ -24,7 +24,7 @@ partial class Nova {
             var info=target.GetPlaybackInfo();
             var c=info.Controls;
             bool playing=info.PlaybackStatus==Status.Playing;
-            playButton.Text=playing?"Ⅱ   Szünet":"▶   Lejátszás";
+            playButton.Text=playing?"Ⅱ   Pause":"▶   Play";
             playButton.Enabled=c.IsPlayPauseToggleEnabled||(playing?c.IsPauseEnabled:c.IsPlayEnabled);
             prevButton.Enabled=c.IsPreviousEnabled;
             nextButton.Enabled=c.IsNextEnabled;
@@ -50,9 +50,7 @@ partial class Nova {
             if(!await request.AsTask().WaitAsync(TimeSpan.FromSeconds(3)))throw new InvalidOperationException();
             demo=0;
         }catch{
-            if(!closing)tray.ShowBalloonTip(2500,"NovaTrack","A lejátszó nem fogadta el a kérést.",ToolTipIcon.Info);
+            if(!closing)tray.ShowBalloonTip(2500,"NovaTrack","The media player declined this command.",ToolTipIcon.Info);
         }finally{executing=false;nextRead=0;if(!closing)RefreshButtons();}
     }
 }
-
-

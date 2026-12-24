@@ -14,7 +14,7 @@ static partial class Oled {
         }else if(type=="YouTube Music"){
             g.DrawEllipse(Pens.White,0,0,15,15);g.DrawEllipse(Pens.White,3,3,9,9);
             g.FillPolygon(w,new[]{new Point(6,5),new Point(6,11),new Point(11,8)});
-        }else if(type=="Böngésző"){
+        }else if(type=="Browser"){
             g.DrawEllipse(Pens.White,0,0,15,15);g.DrawEllipse(Pens.White,4,0,7,15);
             g.DrawLine(Pens.White,1,5,14,5);g.DrawLine(Pens.White,1,10,14,10);
         }else{
@@ -47,7 +47,7 @@ static partial class Oled {
             int dx=0,dy=0;
             using var face=new Font("Consolas",h==64?35:h>=48?28:22,FontStyle.Bold,GraphicsUnit.Pixel);
             Center(now.ToString("HH:mm"),face,(h-16-(int)face.Size)/2-2+dy,dx);
-            Center(now.ToString("MMM d.  •  ddd",CultureInfo.GetCultureInfo("hu-HU")),sub,h-17+dy,dx);
+            Center(now.ToString("MMM d  •  ddd",CultureInfo.GetCultureInfo("en-US")),sub,h-17+dy,dx);
         }else if(paused){
             double pulse=(1+Math.Cos(Environment.TickCount64*Math.PI/1400))/2;
             int r=(int)((h-18)*.39+pulse*3),cy=(h-16)/2;
@@ -77,4 +77,3 @@ static partial class Oled {
         return Pack(img,preview);
     }
 }
-

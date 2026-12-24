@@ -14,8 +14,8 @@ partial class Nova {
         if(t.Hold(true,10100))throw new Exception("Direct pause");
         foreach(int h in Oled.Heights){
             foreach(var kind in new[]{"idle","pause","slide","music"}){
-                var data=new Display("Böngésző",kind=="idle");
-                var bits=Oled.Render(h,"Éjféli járat","NovaTrack","1:23","3:45",.37,kind=="slide"?125:750,true,kind=="pause",display:data);
+                var data=new Display("Browser",kind=="idle");
+                var bits=Oled.Render(h,"Night Ride","NovaTrack","1:23","3:45",.37,kind=="slide"?125:750,true,kind=="pause",display:data);
                 if(bits.Length!=16*h||bits.All(x=>x==0))throw new Exception(kind);
                 File.Move($"preview-{h}.png",$"{kind}-{h}.png",true);
             }

@@ -1,6 +1,6 @@
 partial class Nova {
-    readonly ToolStripMenuItem sourceLabel=new("Forrás"){Enabled=false};
-    string source="Lejátszó";
+    readonly ToolStripMenuItem sourceLabel=new("Source"){Enabled=false};
+    string source="Player";
     static readonly Song idleScreen=new("","");
     static string Pref(string name)=>Path.Combine(AppContext.BaseDirectory,name+".off");
     bool clockOn=!File.Exists(Pref("clock")), browserMusic=File.Exists(Pref("browser-auto"));
@@ -10,7 +10,7 @@ partial class Nova {
         if(id.Contains("youtube")||id.Contains("music.youtube.com")||
             string.Equals(album,"YouTube Music",StringComparison.OrdinalIgnoreCase)||
             string.Equals(subtitle,"YouTube Music",StringComparison.OrdinalIgnoreCase))return "YouTube Music";
-        return new[]{"chrome","firefox","edge","brave","opera","vivaldi","browser","chromium","arc.exe"}.Any(id.Contains)?"Böngésző":"Lejátszó";
+        return new[]{"chrome","firefox","edge","brave","opera","vivaldi","browser","chromium","arc.exe"}.Any(id.Contains)?"Browser":"Player";
     }
     void AddOptions(ContextMenuStrip menu){
         void Option(string label,string name,bool value,Action<bool> apply){
@@ -22,8 +22,8 @@ partial class Nova {
             menu.Items.Add(b);
         }
         menu.Items.Add(sourceLabel);
-        Option("Óra üresjáratban","clock",clockOn,x=>clockOn=x);
-        var browser=new ToolStripMenuItem("YouTube Music ikon böngészőhöz"){Checked=browserMusic,CheckOnClick=true};
+        Option("Show clock when idle","clock",clockOn,x=>clockOn=x);
+        var browser=new ToolStripMenuItem("Use YouTube Music icon for browsers"){Checked=browserMusic,CheckOnClick=true};
         browser.CheckedChanged+=(_,_)=>{
             browserMusic=browser.Checked;
             try{if(browserMusic)File.WriteAllText(Pref("browser-auto"),"0");else File.Delete(Pref("browser-auto"));}catch{}
@@ -32,7 +32,7 @@ partial class Nova {
         menu.Items.Add(new ToolStripSeparator());
     }
     Display BuildDisplay(Song track){
-        string icon=browserMusic&&source=="Böngésző"?"YouTube Music":source;
+        string icon=browserMusic&&source=="Browser"?"YouTube Music":source;
         return new Display(icon,track==idleScreen);
     }
 }
