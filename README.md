@@ -2,7 +2,9 @@
 
 See what’s playing on the OLED display of your SteelSeries Arctis Nova Pro Wireless base station. NovaTrack shows the track title, artist, and playback progress using media information shared with Windows. It works with desktop and browser players that publish this information, including Spotify and YouTube Music.
 
-![OLED preview showing Night Ride by NovaTrack, 1 minute and 23 seconds into the track](docs/player.png)
+![OLED preview with battery indicators, USB-1, and Night Ride by NovaTrack at 2:28 of 3:37](docs/player.png)
+
+*Illustrative preview. The base station controls the top status bar. NovaTrack draws the player below it.*
 
 ## Install
 
