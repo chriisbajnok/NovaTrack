@@ -6,7 +6,7 @@ partial class Nova {
             Application.Idle-=Run;
             try{
                 // Use deterministic demo data for screenshots.
-                n.charge=new("wireless",5);n.stats=new Stats("12%","38%","24%","2.1 GB","144",true);
+                n.charge=new("wireless",5);n.stats=new Stats("12%","38%","24%","2.1 GB","144");
                 n.readings=new(53,true,false);n.source="YouTube Music";
                 n.song=new("Night Ride","NovaTrack");n.duration=220;n.position=84;n.bound=true;n.screenName="Player";n.settings.Name="NovaTrack";n.prevButton.Enabled=n.nextButton.Enabled=n.playButton.Enabled=n.stopButton.Enabled=true;
                                 n.previewPixels=Oled.Render(64,n.song.Title,n.song.Artist,"1:24","3:40",84d/220,1800,display:new Display(n.source,false));

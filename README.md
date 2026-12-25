@@ -11,7 +11,7 @@ Show the current song, artist and timeline on your dock. Choose one of four layo
 ## Installation
 
 1. Use 64-bit Windows 10 version 2004 or later, or Windows 11. Install [SteelSeries GG](https://steelseries.com/gg), the [.NET 10 Desktop Runtime for Windows x64](https://dotnet.microsoft.com/download/dotnet/10.0) and the [Microsoft Edge WebView2 Runtime](https://developer.microsoft.com/microsoft-edge/webview2/) if missing.
-2. Extract **NovaTrack-2.1.0-win-x64.zip** to a writable folder. The executable is unsigned.
+2. Extract **NovaTrack-2.1.1-win-x64.zip** to a writable folder. The executable is unsigned.
 3. Connect the base station, start GG, then run **NovaTrack.exe**. Left-click the tray icon to open Studio. Right-click for playback controls and display profiles.
 4. Start a track. The title appears when the player shares media information with Windows. Use **Player** to select a layout and **OLED editor** to customize it.
 

@@ -4,7 +4,7 @@ using System.Diagnostics;
 using Windows.Devices.Enumeration;
 using Windows.Devices.Bluetooth;
 using System.Text.Json;
-record Stats(string Cpu="—",string Ram="—",string Load="—",string Vram="—",string Fps="—",bool Usb=false);
+record Stats(string Cpu="—",string Ram="—",string Load="—",string Vram="—",string Fps="—");
 static partial class MonitorData {
     [DllImport("kernel32")]static extern bool GetSystemTimes(out long idle,out long kernel,out long user);
     [DllImport("kernel32")]static extern bool GlobalMemoryStatusEx([In,Out] uint[] memory);
@@ -30,7 +30,7 @@ static partial class MonitorData {
         return "—";
     }
     public static (Stats,string,int) Sample(Dictionary<string,int> games){
-        string cpu="—",ram="—",load="—",vram="—",name="";int layout=0,pid=0;bool usb=false;
+        string cpu="—",ram="—",load="—",vram="—",name="";int layout=0,pid=0;
         if(GetSystemTimes(out var idle,out var k,out var u)){
             if(lastTotal>0&&k+u>lastTotal)cpu=Math.Round(100d*(1-(idle-lastIdle)/(double)(k+u-lastTotal)))+"%";
             lastIdle=idle;lastTotal=k+u;
@@ -43,16 +43,10 @@ static partial class MonitorData {
                 if(nvmlDeviceGetMemoryInfo(d,info)==0)vram=(info[2]/1073741824d).ToString("0.0")+" GB";
             }
         }finally{nvmlShutdown();}}catch{}
-        try{
-            using var mm=new NAudio.CoreAudioApi.MMDeviceEnumerator();
-            foreach(var dev in mm.EnumerateAudioEndPoints(NAudio.CoreAudioApi.DataFlow.Render,NAudio.CoreAudioApi.DeviceState.Active)){
-                using(dev)if(dev.FriendlyName.Contains("Arctis Nova Pro",StringComparison.OrdinalIgnoreCase))usb=true;
-            }
-        }catch{}
         foreach(var p in Process.GetProcesses())using(p)try{
             if(pid==0&&games.TryGetValue(p.ProcessName,out var l)){name=p.ProcessName;pid=p.Id;layout=l;}
         }catch{}
-        return(new(cpu,ram,load,vram,Rate(pid),usb),name,layout);
+        return(new(cpu,ram,load,vram,Rate(pid)),name,layout);
     }
 }
 partial class Nova {
