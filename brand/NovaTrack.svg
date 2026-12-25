@@ -1,0 +1,5 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 100 100" role="img" aria-label="NovaTrack">
+  <path fill="#6BEFC9" d="M25 0 H75 C91 0 100 9 100 25 V75 C100 91 91 100 75 100 H25 C9 100 0 91 0 75 V25 C0 9 9 0 25 0 Z"/>
+  <path fill="#0C1620" d="M14 78 L25 23 H41 L61 55 L64 44 H81 L74 78 H59 L38 46 L32 78 Z"/>
+  <path fill="#0C1620" d="M76 8 C76 20 79 23 90 25 C78 27 75 30 71 40 C71 30 68 27 57 25 C69 23 72 20 76 8 Z"/>
+</svg>

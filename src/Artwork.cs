@@ -4,7 +4,7 @@ using System.Drawing.Drawing2D;
 partial class Nova {
     string artworkKey;
     Dictionary<int,Bitmap> cover;
-    bool largeArt=!File.Exists(Path.Combine(AppContext.BaseDirectory,"small-cover.txt"));
+    bool largeArt=!File.Exists(PrefPath("small-cover.txt"));
     void ClearArt(){
         if(cover!=null)foreach(var image in cover.Values)image.Dispose();
         cover=null;
@@ -52,7 +52,7 @@ partial class Nova {
         return new Bitmap(small);
     }
     long nextCover;
-    bool showCover=!File.Exists(Path.Combine(AppContext.BaseDirectory,"hide-cover.txt"));
+    bool showCover=!File.Exists(PrefPath("hide-cover.txt"));
     async Task Artwork(string key,IRandomAccessStreamReference thumbnail){
         if(artworkKey!=key){
             artworkKey=key; ClearArt();nextCover=0;
@@ -61,7 +61,7 @@ partial class Nova {
         nextCover=Now+5000;
         try{
             using var stream=await thumbnail.OpenReadAsync().AsTask().WaitAsync(TimeSpan.FromSeconds(2));
-            if(stream.Size==0||stream.Size>16000000)return;
+            if(!showCover||closing||stream.Size==0||stream.Size>16000000)return;
             using var input=stream.AsStreamForRead();
             using var img=Image.FromStream(input);
             int side=Math.Min(img.Width,img.Height);
@@ -76,4 +76,3 @@ partial class Nova {
         }catch{ /* Keep the standard player layout if the thumbnail is unavailable. */ }
     }
 }
-

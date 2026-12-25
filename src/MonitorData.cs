@@ -7,7 +7,7 @@ using NAudio.CoreAudioApi;
 record Readings(int? Gpu,bool Bridge,bool Call){
     public static string Degrees(int? v)=>v.HasValue?v+"°C":"—";
 }
-static class MonitorData {
+static partial class MonitorData {
     [DllImport("nvml.dll"),DefaultDllImportSearchPaths(DllImportSearchPath.System32)]
     static extern int nvmlInit_v2();
     [DllImport("nvml.dll"),DefaultDllImportSearchPaths(DllImportSearchPath.System32)]
@@ -52,4 +52,3 @@ static class MonitorData {
         return new(Gpu(),bridge,call);
     }
 }
-

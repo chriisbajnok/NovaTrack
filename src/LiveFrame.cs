@@ -38,7 +38,7 @@ static partial class Oled {
         void Text(string s,Font f,int x,int y,int width,bool slide=false){
             int extra=Math.Max(0,Width(s,f)-width);
             int shift=Math.Clamp((int)((elapsed/65)%(extra+45))-26,0,extra);
-            int entrance=slide?(int)(width*Math.Pow(Math.Max(0,1-elapsed/550d),3)):0;
+            int entrance=slide?(int)(width*Math.Pow(Math.Max(0,1-elapsed/(f==big?490d:690d)),3)):0;
             g.SetClip(new Rectangle(x,0,width,h));
             g.DrawString(s,f,w,x+entrance-shift,y,fmt);g.ResetClip();
         }
@@ -47,7 +47,7 @@ static partial class Oled {
             int dx=0,dy=0;
             using var face=new Font("Consolas",h==64?35:h>=48?28:22,FontStyle.Bold,GraphicsUnit.Pixel);
             Center(now.ToString("HH:mm"),face,(h-16-(int)face.Size)/2-2+dy,dx);
-            Center(now.ToString("MMM d  •  ddd",CultureInfo.GetCultureInfo("en-US")),sub,h-17+dy,dx);
+            Center(now.ToString("MMM d.  •  ddd",CultureInfo.GetCultureInfo("hu-HU")),sub,h-17+dy,dx);
         }else if(paused){
             double pulse=(1+Math.Cos(Environment.TickCount64*Math.PI/1400))/2;
             int r=(int)((h-18)*.39+pulse*3),cy=(h-16)/2;
@@ -58,7 +58,7 @@ static partial class Oled {
         }else{
             SourceIcon(g,d.Source,3,h==64?9:h>=48?7:5);
             Text(title,big,24,h==64?2:0,102,true);
-            Text(artist,sub,24,h==64?21:h>=48?16:14,102);
+            Text(artist,sub,24,h==64?21:h>=48?16:14,102,true);
             int bottom=h-13;
             if(right=="")left="--:--";
             g.DrawString(left,digits,w,2,bottom,fmt);

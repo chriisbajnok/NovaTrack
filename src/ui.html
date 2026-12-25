@@ -1,0 +1,345 @@
+<!doctype html><meta charset=utf-8><meta http-equiv="Content-Security-Policy" content="default-src 'none'; script-src 'unsafe-inline';style-src 'unsafe-inline';img-src data:">
+<style>
+*{box-sizing:border-box}body{margin:0;color:#f3f6fa;background:radial-gradient(ellipse at 70% -30%,var(--t),transparent 65%),#0b0e14;font:14px 'Segoe UI';color-scheme:dark;--a:#76efcd;--t:color-mix(in srgb,var(--a) 12%,transparent);--line:#ffffff16;user-select:none}#app{display:flex;height:100vh}aside{width:205px;flex-shrink:0;background:#0d1119cc;border-right:1px solid var(--line);display:flex;flex-direction:column;padding:23px 14px;gap:4px}main{flex:1;padding:28px 32px;overflow:auto;min-width:0;scrollbar-width:thin}article{max-width:1220px;margin:auto;animation:enter .32s ease-out}h1,h2,h3,p{margin:0}h1{font-size:29px;letter-spacing:-.9px}h2{font-size:18px}h3{font-size:15px}p,small,aside button{color:#9baac0}p{line-height:1.55;margin-top:5px;font-size:13px}small{font-size:12px}b{font-weight:600}.logo,.line,.row,header,.wrap{display:flex;align-items:center;gap:10px}.logo{font-size:21px;font-weight:650;letter-spacing:-.7px;padding:2px 6px 23px}.logo img{width:34px}.logo span{font-size:11px;color:var(--a);letter-spacing:1px}i{font:17px 'Segoe MDL2 Assets';display:inline-block}button,select,input{font:inherit;border:1px solid var(--line);border-radius:11px;background:#ffffff09;color:inherit;padding:9px 13px;transition:.18s;max-width:100%;min-width:0}button,select{cursor:pointer}select,option,input{background:#161c26}input[type=number]{width:82px}button:hover{background:#ffffff18;transform:translateY(-1px)}button:active{transform:scale(.97)}button:disabled{opacity:.4;cursor:default}aside button{border:0;background:none;text-align:left;display:flex;gap:14px;align-items:center;padding:13px 15px;position:relative}aside button:hover{padding-left:19px}.sel,aside button.sel{background:var(--t);color:var(--a);border-color:var(--a)}aside button.sel:before{content:'';position:absolute;left:0;width:3px;height:20px;border-radius:4px;background:var(--a);animation:enter .25s}.grow{flex:1;min-width:0}.cap{font:600 11px 'Segoe UI';letter-spacing:1.8px;color:var(--a);text-transform:uppercase}.prime,.prime:hover{background:var(--a);color:#09131a;font-weight:650}header{justify-content:space-between;margin-bottom:22px}.grid{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:16px}.box,.hero{border:1px solid var(--line);border-radius:21px;background:linear-gradient(130deg,#ffffff06,transparent),#151a24b0;padding:20px;backdrop-filter:blur(16px);min-width:0}.box h2{margin-bottom:13px}.box+.box:not(.grid>*),.grid+.box,.box+.grid{margin-top:16px}.row{justify-content:space-between;padding:11px 0;border-bottom:1px solid var(--line)}.row:last-child{border:0;padding-bottom:0}.wrap{flex-wrap:wrap;margin-top:12px}.row span{overflow-wrap:anywhere}.switch{padding:3px;border:0;border-radius:20px;width:40px;background:#404859;flex:none}.switch:after{content:'';display:block;width:16px;height:16px;border-radius:50%;background:white;transition:.2s}.switch.on{background:var(--a)}.on:after{transform:translateX(18px);background:#121722}.hero{background:radial-gradient(ellipse at 50% 62%,var(--t),transparent 65%),radial-gradient(#ffffff12 .8px,transparent 1px) 0 0/17px 17px,#10161e;overflow:hidden;padding:18px 22px;margin-bottom:16px}.dock{margin:24px auto 28px;width:86%;max-width:570px;aspect-ratio:3.18;display:flex;align-items:center;justify-content:space-evenly;background:linear-gradient(153deg,#23272b,#060709 68%);border-radius:12%/36%;border:2px solid #494d51;box-shadow:inset 0 0 0 5px #090a0d,0 6px #050609,0 11px #21252b,0 24px 32px #0009;animation:lift .6s}.dial{width:24%;aspect-ratio:1;border-radius:100%;background:repeating-radial-gradient(#ffffff08 0 1px,transparent 1px 3px),conic-gradient(#282b30,#61666d,#1b1d21,#3c4248,#17191c,#636970,#282b30);box-shadow:0 0 0 5px #08090a,0 0 0 6px #35383d,0 7px 12px #000;transition:.45s}.dial:hover{transform:rotate(38deg)}.dial:before{content:'';display:block;background:var(--a);width:3px;height:11%;margin:auto;border-radius:2px;box-shadow:0 0 12px var(--a)}canvas{image-rendering:pixelated;background:black;width:100%;display:block;cursor:pointer}.dock canvas{width:49%;filter:drop-shadow(0 0 6px #fff2)}.dot{display:inline-block;background:var(--a);height:7px;width:7px;border-radius:50%;box-shadow:0 0 10px var(--a);margin-right:7px;animation:pulse 2s infinite}.chip{padding:6px 11px;border-radius:18px;background:var(--t);color:var(--a);font-size:12px}.cut{white-space:nowrap;overflow:hidden;text-overflow:ellipsis}.track{height:4px;background:#ffffff17;border-radius:6px;overflow:hidden;margin:13px 0}.track div{height:100%;background:var(--a);transition:width .25s}.controls{gap:9px;justify-content:center}.controls button{border-radius:50%;height:39px;width:39px;padding:0}.controls .prime{width:46px;height:46px}.tiles{display:grid;grid-template-columns:repeat(auto-fit,minmax(132px,1fr));gap:10px}.tiles button{text-align:left;padding:15px}.tiles i{color:var(--a);margin:2px 0 17px;font-size:23px}.preview{max-width:315px;margin:auto;padding:8px;background:black;border-radius:12px}.edit{position:relative;touch-action:none;max-width:640px;margin:auto}.edit canvas{cursor:move}.outline{position:absolute;border:1px solid var(--a);pointer-events:none;box-shadow:0 0 0 1px #000}.full{display:grid;width:100%;place-items:center;background:black}.full canvas{width:min(100vw,200vh)}.mini{width:100%;padding:12px 17px}.mini .controls{gap:4px}.mini button{padding:6px 9px}.mini .track{margin:9px 0}.mini .controls button{height:31px;width:31px}.mini .controls{justify-content:start}#toast{position:fixed;bottom:15px;left:50%;transform:translateX(-50%);background:var(--a);color:#0a1018;border-radius:12px;padding:12px 18px;z-index:5}#splash{position:fixed;inset:0;background:#0b0e14;display:grid;place-content:center;animation:fade 1.15s forwards;pointer-events:none}#splash img{width:76px;margin:auto;animation:lift .7s}#splash h1{margin-top:14px} @keyframes fade{75%{opacity:1}to{opacity:0;visibility:hidden}}@keyframes lift{from{transform:scale(.85);opacity:0}}@keyframes pulse{50%{opacity:.5}}@keyframes enter{from{opacity:0;transform:translateY(8px)}}@media(max-width:950px){aside{width:174px;padding:16px 8px}main{padding:19px}.box{padding:14px}.grid{gap:10px}.logo{font-size:18px}.row{flex-wrap:wrap}}@media(max-width:780px){.grid{grid-template-columns:1fr}aside{width:64px}aside button span,.logo span,.logo b,aside small{display:none}.logo{padding-left:7px}}
+body{font:15px/1.4 "Segoe UI Variable Text","Segoe UI",sans-serif;background:#0d1016;color:#f1f5fa;--line:#ffffff14;--t:color-mix(in srgb,var(--a) 10%,transparent)}
+button,select,input{font-size:14px;font-weight:550;border-radius:10px;line-height:20px}
+button{display:inline-flex;align-items:center;justify-content:center;gap:9px}
+button:focus-visible,select:focus-visible,input:focus-visible{outline:2px solid var(--a);outline-offset:3px}
+.icon{display:inline-block;width:19px;height:19px;vertical-align:middle;flex-shrink:0}
+aside{background:#101319;width:214px;padding:24px 15px 16px;overflow:auto;scrollbar-width:thin;gap:3px}
+.logo{padding:0 10px 10px;font-size:22px;gap:11px;letter-spacing:-.7px}.logo b,h1,h2{font-family:"Segoe UI Variable Display","Segoe UI",sans-serif;font-weight:650}
+.logo img{width:33px;filter:drop-shadow(0 3px 9px #60fac721)}
+.group{padding:18px 14px 6px;font-size:11px;text-transform:uppercase;letter-spacing:1.55px;font-weight:650;color:#8492a8}.group:empty{border-top:1px solid var(--line);padding:4px 0;margin-top:12px}
+aside button{justify-content:start;padding:12px 14px;font-size:15px;color:#b1bbcc;gap:13px;min-height:44px;flex-shrink:0}
+aside button.sel:before{height:19px}aside .icon{width:20px;height:20px}
+main{padding:25px 30px 18px;scrollbar-color:#36404e transparent}
+header{margin-bottom:20px}h1{font-size:30px;letter-spacing:-.9px;line-height:1.25}h2{font-size:18px;letter-spacing:-.35px}.box{padding:19px 21px;background:#161b24;border-radius:18px;backdrop-filter:none}.box h2{margin-bottom:15px}
+.hero{background:radial-gradient(ellipse at 50% 70%,color-mix(in srgb,var(--a) 17%,transparent),transparent 67%),linear-gradient(120deg,#17232c,#111a23 67%,#18232b);position:relative;padding:17px 22px 12px;border-radius:20px}
+.waves{position:absolute;inset:0;width:100%;height:100%;opacity:.25;color:var(--a);pointer-events:none;mask-image:linear-gradient(90deg,black,transparent 52%,black)}
+.hero .line,.dock{position:relative}.hero strong{font-weight:600;letter-spacing:-.2px}
+.hero .line>.icon{width:21px;height:21px;color:var(--a)}.hero .chip{font-weight:600;padding:6px 12px}
+.dock{max-width:535px;width:78%;margin:16px auto 23px;background:linear-gradient(160deg,#282c30,#080a0c 54%,#121517);border-radius:11%/34%}
+.dial{display:block;border-radius:100%;padding:0;position:relative}.dial:before{position:absolute;top:7px;left:49%}.under small{font-size:13px}.layoutBtn,.foot button{border:0;background:#ffffff08;font-size:13px;padding:7px 10px}.layoutBtn .icon:last-child,.quick .icon:last-child{width:16px;color:#9daab9}
+.quick{border:0;border-top:1px solid var(--line);border-radius:0;text-align:left;width:100%;padding:11px 3px;gap:12px;background:none}
+.quick:hover{color:var(--a);background:transparent}.quick .icon:first-child{color:var(--a)}.quick small{display:block;font-weight:400;margin-top:2px}
+.quick:first-of-type{border:0;padding-top:1px}.quick:last-child{padding-bottom:0}
+.switch{display:block;width:43px;padding:3px;min-height:24px;min-width:43px}.switch:after{width:18px;height:18px}.switch.on:after{transform:translateX(19px)}.row:has(button.switch){cursor:pointer}.row:has(button.switch):hover{color:var(--a)}
+#title{font-size:21px;margin:0;letter-spacing:-.45px}#artist{font-size:14px}.track{height:5px;margin:17px 0 15px}.controls button{width:41px;height:41px}.controls .prime{width:49px;height:49px}.controls .icon{width:18px;height:18px}.controls .prime .icon{width:21px;height:21px}#time{font-variant-numeric:tabular-nums}
+.foot{display:flex;align-items:center;gap:9px;margin:13px 3px 0;color:#9baac0}.foot small{font-size:13px;font-variant-numeric:tabular-nums}
+.tiles{grid-template-columns:repeat(auto-fit,minmax(140px,1fr));gap:12px}.tiles button{display:flex;align-items:flex-start;flex-direction:column;justify-content:space-between;gap:14px;min-height:97px;position:relative;overflow-wrap:anywhere;border-radius:14px}
+.tiles button br{display:none}.tiles button .icon{width:24px;height:24px;color:var(--a)}
+.tiles .sel:after{content:"✓";position:absolute;right:13px;top:12px;font-size:17px}
+#tools:not(:empty){position:sticky;bottom:0;justify-content:center;background:#101319f5;box-shadow:0 3px 14px #0005;padding:8px;border-radius:15px;z-index:2}
+#tools:empty{display:none}.mini #title{font-size:17px}.mini .icon{width:16px;height:16px}.mini .track{height:4px}
+@media(max-height:700px){aside{padding-top:12px}.group{padding-top:9px}aside button{padding:8px 12px;min-height:37px}.dock{max-width:425px;margin:9px auto 18px}main{padding-top:16px}header{margin-bottom:13px}.hero{padding-block:12px}.box{padding:15px}}
+@media(max-width:980px){aside{width:180px;padding-inline:9px}aside button{font-size:14px;gap:10px}main{padding-inline:18px}.box{padding:15px}.controls{gap:5px}.controls button{width:35px;height:35px}.controls .prime{width:42px;height:42px}.hero{padding-inline:16px}}
+@media(max-width:780px){aside{width:64px}aside .group{display:none}.hero .chip{font-size:11px}.logo{padding-left:6px}aside button{justify-content:center;padding-inline:0}.hero .line{flex-wrap:wrap}}
+@media(prefers-reduced-motion:reduce){*{animation:none!important;transition:none!important}#splash{display:none}}
+
+@media(min-width:781px){
+[data-page=idle] .tiles,[data-page=player] .tiles{grid-template-columns:repeat(4,minmax(0,1fr))}
+[data-page=boot] .tiles{grid-template-columns:repeat(3,minmax(0,1fr))}
+[data-page=boot] .tiles button{flex-direction:row;align-items:center;justify-content:start;min-height:60px;padding:12px 9px;gap:8px}
+[data-page=boot] .tiles button.sel:after{top:3px;right:5px;font-size:12px}
+.studio{display:grid;grid-template-columns:minmax(0,1.42fr) minmax(295px,1fr);gap:14px;align-items:start}
+.studio>.box{position:sticky;top:0}
+.studio>.grid{grid-template-columns:1fr;margin-top:0;gap:14px}
+.studio>.grid .box{padding:16px}
+.studio button,.studio select,.studio input{font-size:13px;padding:8px 10px}
+.studio .wrap{gap:7px}.studio label{display:flex;flex-direction:column;gap:4px;color:#b1bbcc;font-size:13px}
+.studio label input{width:63px;color:white}.studio .edit{border-radius:8px;overflow:hidden}
+}
+.studio .wrap input[maxlength="40"]{flex:1;min-width:122px}
+.studio .outline{border:1px dashed var(--a)}.studio p{margin-block:10px}
+.alertsTop{display:grid;grid-template-columns:1.55fr 1fr;gap:14px;align-items:center;margin-bottom:16px}
+.alertsTop .preview{width:100%;max-width:290px}
+.alertLine{display:flex;align-items:center;gap:14px;border-bottom:1px solid var(--line);min-height:50px}
+.alertLine:last-child{border:0}
+.alertLine .row{flex:1;border:0;padding:10px 0}
+.tryAlert{width:32px;height:32px;border-radius:50%;padding:0;color:var(--a)}
+.tryAlert svg{width:14px;height:14px}
+[data-page=alerts] h2 .icon{margin-right:10px;color:var(--a);margin-top:-2px}
+@media(max-width:780px){.alertsTop{grid-template-columns:1fr}.alertsTop .preview{max-width:185px}}
+dialog{width:min(720px,94vw);max-height:92vh;color:#f1f5fa;background:#161c26;border:1px solid #ffffff24;border-radius:20px;padding:22px;box-shadow:0 20px 70px #000a}
+dialog::backdrop{background:#05080dcc;backdrop-filter:blur(5px)}
+dialog h2{font-size:21px}#resetDialog{max-width:470px}#resetDialog p{margin-block:16px}
+.iconbody{display:grid;grid-template-columns:1fr 250px;gap:22px}
+#gallery,#userIcons{display:grid;grid-template-columns:repeat(auto-fill,minmax(46px,1fr));gap:7px;margin:12px 0 18px}
+#userIcons:empty{margin:0}#library button[data-bits]{padding:6px;background:#11151d}
+#library button canvas{width:29px}#pixels{width:240px;touch-action:none;cursor:crosshair}
+#library .wrap button{padding:7px 10px}#library button[hidden]{display:none}
+#bt,#connected{overflow-wrap:anywhere}#connected:empty{display:none}button.undo:disabled{opacity:.35}
+@media(max-width:980px){header .undo span{display:none}}@media(max-width:640px){.iconbody{grid-template-columns:1fr}}
+</style><div id=app></div><dialog id=library></dialog><dialog id=resetDialog></dialog><div id=toast hidden></div><div id=splash><img src="data:image/png;base64,LOGO_DATA"><h1>NovaTrack</h1></div>
+<script>
+const $=id=>document.getElementById(id),send=(cmd,val,key)=>chrome.webview.postMessage({cmd,val,key}),esc=s=>String(s??'').replaceAll('&','&amp;').replaceAll('<','&lt;').replaceAll('>','&gt;').replaceAll('"','&quot;').replaceAll("'","&#39;")
+let cfg={},state={},live={},page='home',draft,idx=0,slot=-4,pin=true,errTimer,drag
+const t=(h,e)=>cfg.English?e:h,btn=(label,action,cl='')=>`<button class="${cl}" onclick="${action}">${label}</button>`,act=(label,c,v='',cl='')=>btn(label,`send('${c}','${v}')`,cl),go=(p)=>{page=p;send('page',p);render()},txt=(id,s)=>{if($(id))$(id).textContent=s??''}
+const row=(a,b)=>`<div class=row><span>${a}</span>${b}</div>`,box=(a,b)=>`<section class=box><h2>${a}</h2>${b}</section>`,wrap=(...a)=>'<div class=wrap>'+a.join('')+'</div>',grid=(...a)=>'<div class=grid>'+a.join('')+'</div>',toggle=(k,label,n=-1)=>row(label,btn('',n<0?`send('set',!cfg.${k},'${k}')`:`send('check',${n})`,'switch '+(cfg[k]?'on':''))),opts=(a,v)=>a.map((x,i)=>`<option value="${i}" ${i==v?'selected':''}>${esc(x)}</option>`).join(''),field=(k,label,n=0,max=64)=>row(label,`<input value="${esc(cfg[k])}" ${n?`type=number min=${n-1} max=${max}`:`maxlength=${max}`} onchange="send('set',${n?'+':''}this.value,'${k}')">`)
+const nav=()=>({home:['E80F',t('Kezdőlap','Home')],player:['E8D6',t('Lejátszó','Player')],idle:['E823',t('Üresjárat','Idle screens')],boot:['E945',t('Indítás','Startup')],alerts:['EA8F',t('Értesítések','Notifications')],gaming:['E7FC','Gaming'],edit:['E790',t('Szerkesztő','OLED editor')],settings:['E713',t('Beállítások','Settings')]})
+const titles=()=>['NovaTrack','Focus','Vinyl','Split',...state.designs.map(l=>l.Name)],test=(s)=>act(t('12 mp próba','Test for 12s'),'test',s,'prime'),canvas='<canvas width=128 height=64 id=oled onclick="send(\'full\')"></canvas>'
+const glyphs={
+E80F:'M3 10 12 3l9 7v9a2 2 0 0 1-2 2h-5v-7h-4v7H5a2 2 0 0 1-2-2Z',
+E8D6:'M9 17V6l12-3v12M9 10l12-3M9 17a3.5 3 0 1 1-7 0 3.5 3 0 1 1 7 0M21 15a3.5 3 0 1 1-7 0 3.5 3 0 1 1 7 0',
+E823:'M22 12a10 10 0 1 1-20 0 10 10 0 1 1 20 0M12 6v6l4 2',
+E945:'M13 2 4 14h7l-1 8 10-13h-8Z',
+EA8F:'M4 17h16l-2-4V9a6 6 0 0 0-12 0v4zM10 20q2 2 4 0M12 3V2',
+E7FC:'M7 6h10q3 0 4 5l1 6c0 3-3 4-5 1l-2-2H9l-2 2c-2 3-5 2-5-1l1-6q1-5 4-5ZM6 11h4m-2-2v4m7-1h.1m2.5-2h.1',
+E790:'M4 16 17 3q1-1 2 0l2 2q1 1 0 2L8 20l-5 1zM14 6l4 4M14 20h7',
+E734:'M12 2l3 6.4 7 1-5 5 1.2 7-6.2-3.3-6.2 3.3L7 14.4l-5-5 7-1Z',
+E713:'M3 6h4m4 0h10M3 12h10m4 0h4M3 18h4m4 0h10M11 6a2 2 0 1 1-4 0 2 2 0 1 1 4 0M17 12a2 2 0 1 1-4 0 2 2 0 1 1 4 0M11 18a2 2 0 1 1-4 0 2 2 0 1 1 4 0',
+E892:'M6 5v14M19 5 9 12l10 7Z',E893:'M18 5v14M5 5l10 7-10 7Z',E768:'M7 4v16l13-8Z',E769:'M6 5h3v14H6zM15 5h3v14h-3z',E71A:'M6 6h12v12H6z',
+E740:'M4 9V4h5m6 0h5v5M4 15v5h5m6 0h5v-5',
+E923:'M3 5h18v14H3zM12 11h6v5h-6Z',E718:'M9 3h7m-6 0-1 8-3 3v1h13v-1l-3-3-1-8M12 15v7',
+E72C:'M4 4v6h6M4 10a8.5 8.5 0 1 1 1 7',E9CA:'M10 14V5a2 2 0 0 1 4 0v9a4 4 0 1 1-4 0M12 17v-6',
+E8A1:'M3 8V4h5m8 0h5v4M3 16v4h5m8 0h5v-4M7 12h10',E91F:'M22 12a10 10 0 1 1-20 0 10 10 0 1 1 20 0M15 12a3 3 0 1 1-6 0 3 3 0 1 1 6 0',
+E8A9:'M3 5h18v14H3ZM11 5v14',E81E:'M14 12a2 2 0 1 1-4 0 2 2 0 1 1 4 0M4 16C-3 12 18 2 21 8S10 18 4 16ZM8 9C10 1 13 1 16 9M9 17q4 9 7-2',
+E756:'M8 6l-6 6 6 6m8-12 6 6-6 6M14 4l-4 16',E706:'M12 2v2m0 16v2M2 12h2m16 0h2M5 5l1 1m12 12 1 1M5 19l1-1M18 6l1-1M17 12a5 5 0 1 1-10 0 5 5 0 1 1 10 0',
+E9D9:'M5 5h14v14H5zM9 9h6v6H9zM9 2v3m6 0V2M9 19v3m6-3v3M2 9h3m-3 6h3M19 9h3m-3 6h3',
+E91B:'M3 4h18v16H3ZM3 17l6-6 5 5 3-3 4 4M15 8h.1',
+E9C4:'M6 4 3 10m10-7L8 14m11-8-7 15m10-9-3 7',E8AB:'M5 5h14v5h-5m-8 4h14v5H5M2 10h7M3 14h1',
+E929:'M2 19q13-20 10-12T8 19q9-10 7-5t7-2',
+moon:'M20.8 14A9 9 0 0 1 10 3.2 9 9 0 1 0 20.8 14Z',
+arrow:'M9 6l6 6-6 6',layers:'M2 7l10-5 10 5-10 5zM2 12l10 5 10-5M2 17l10 5 10-5',headset:'M3 14v-2a9 9 0 0 1 18 0v2M3 13h5v7H5q-2 0-2-2zM21 13h-5v7h3q2 0 2-2z'
+}
+function ico(x){
+return '<svg class="icon" aria-hidden="true" viewBox="0 0 24 24" fill="'+(['E735','E768','E769','E892','E893','E71A'].includes(x)?'currentColor':'none')+'" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"><path d="'+(glyphs[x]||glyphs.E734)+'"/></svg>'
+}
+function side(n){
+ const section=(title,keys)=>'<small class=group>'+title+'</small>'+keys.map(k=>{
+ let [x,s]=n[k]
+ return '<button title="'+s+'" class="'+(page==k?'sel':'')+'" onclick="go(\''+k+'\')">'+ico(x)+'<span>'+s+'</span></button>'
+ }).join('')
+ return '<aside><div class=logo><img src="data:image/png;base64,LOGO_DATA"><b>NovaTrack</b></div>'+
+ section(t('Áttekintés','Overview'),['home','player'])+
+ section(t('Dokkoló','Dock'),['idle','boot','alerts','gaming','edit'])+
+ '<div class=grow></div>'+section('', ['settings'])+'</aside>'
+}
+function nightToggle(){
+ let hours=[cfg.From,cfg.To].map(x=>String(x).padStart(2,'0')+':00').join(' – ')
+ return '<button id=nightSwitch class=quick role=switch aria-checked="'+cfg.Night+'" onclick="send(\'night\')">'+ico('moon')+'<span class=grow>'+t('Éjszakai mód','Night mode')+'<small>'+(cfg.Night?hours:t('Kikapcsolva','Off'))+'</small></span><span class="switch '+(cfg.Night?'on':'')+'"></span></button>'
+}
+function waves(){
+ let data=''
+ for(let i=0;i<24;i++)data+='<path d="M-20 '+(55+i*6)+' C110 '+(270-i*10)+' 145 '+(12+i*11)+' 384 140 S665 '+(300-i*12)+' 844 '+(67+i*5)+'" />'
+ return '<svg class=waves viewBox="0 0 820 280" preserveAspectRatio="none" fill="none" stroke="currentColor" stroke-width=".9">'+data+'</svg>'
+}
+function home(){
+ let layout=cfg.view==0?titles()[cfg.Player]:cfg.view==1?t('Klasszikus','Classic'):t('Két sor','Two lines')
+ let quick=(x,name,p)=>btn(ico(x)+'<span class=grow>'+name+'</span>'+ico('arrow'),"go('"+p+"')",'quick')
+ return '<div class=hero>'+waves()+'<div class=line>'+ico('headset')+'<strong class=grow>Arctis Nova Pro Wireless</strong><span class=chip><span class=dot></span><span id=usb></span></span></div><div class=dock>'+canvas+'<button class=dial title="'+t('Következő elrendezés','Next layout')+'" onclick="send(\'player\',(cfg.Player+1)%titles().length)"></button></div><div class="line under"><small class=grow id=screen></small>'+btn(ico('layers')+esc(layout)+ico('arrow'),"go('player')",'layoutBtn')+'</div></div>'+
+ grid(box(t('Most szól','Now playing'),music()),box(t('Gyorsbeállítások','Quick settings'),nightToggle()+quick('E790',t('OLED-szerkesztő','OLED editor'),'edit')+quick('E945',t('Indítási animáció','Startup animation'),'boot')))+
+ '<div class=foot>'+ico('E9D9')+'<small class=grow id=stats></small>'+act(ico('EA8F')+t('Jelzéspróba','Test alert'),'notice','NovaTrack')+act(ico('E9CA')+t('GPU mutatása','Show GPU'),'gpu')+'</div>'
+}
+function improve(){
+ const hint=(el,s)=>{if(el){el.title=s;el.setAttribute('aria-label',s)}}
+ for(let el of document.querySelectorAll('.tryAlert'))hint(el,t('Próba – ','Preview – ')+el.parentElement.querySelector('.row').innerText)
+ const labels=t(['Előző szám','Lejátszás / szünet','Következő szám','Leállítás'],['Previous','Play / pause','Next','Stop'])
+ labels.forEach((s,i)=>hint($('m'+i),s))
+ hint($('fav'),t('Kedvencek közé / eltávolítás','Toggle favorite'))
+ hint($('oled'),t('Teljes képernyő váltása','Toggle fullscreen'))
+ hint(document.querySelector('header button:last-child'),t('Teljes képernyő','Fullscreen'))
+ hint(document.querySelector('.mini .line:last-child button:first-child'),t('Mindig felül','Always on top'))
+ hint(document.querySelector('.mini .line:last-child button:last-child'),t('Vissza','Restore'))
+ for(let el of document.querySelectorAll('button.switch')){
+ let parent=el.closest('.row')
+ hint(el,parent.innerText)
+ el.setAttribute('role','switch');el.setAttribute('aria-checked',el.classList.contains('on'))
+ parent.onclick=e=>{if(!el.contains(e.target))el.click()}
+ }
+ for(let el of document.querySelectorAll('.row input,.row select'))el.setAttribute('aria-label',el.closest('.row').querySelector('span').textContent)
+ if($('oled')){$('oled').tabIndex=0;$('oled').setAttribute('role','button');$('oled').onkeydown=e=>{if(e.key=='Enter'||e.key==' '){e.preventDefault();send('full')}}}
+ for(let el of document.querySelectorAll('.row input'))el.onkeydown=e=>{if(e.key=='Enter')el.blur()}
+}
+
+function controls(){return '<div class="line controls">'+['E892','E768','E893','E71A'].map((x,i)=>`<button id=m${i} onclick="send('play',${i})" class="${i==1?'prime':''}">${ico(x)}</button>`).join('')+'<button id=fav onclick="send(\'star\')"></button></div>'}
+function music(){return `<div class=line><h2 class="grow cut" id=title></h2><small id=time></small></div><p class=cut id=artist></p><div class=track><div id=pct></div></div>${controls()}`}
+function tiles(a,v,cmd,icons){return '<div class=tiles>'+a.map((x,i)=>btn(ico(icons[i]||'E790')+'<br>'+esc(x),`send('${cmd}',${i},'${cmd=='set'?(page=='idle'?'Idle':'Scene'):''}')`,i===v?'sel':'')).join('')+'</div>'}
+function content(){
+switch(page){
+case 'home':return home()
+case 'player':return box(t('Elrendezések','Layouts'),tiles(titles(),cfg.view===0?cfg.Player:-1,'player',['E8D6','E8A1','E91F','E8A9'])+'<p>'+t('Válassz egy nézetet a dokkolón való kipróbáláshoz. A saját elrendezéseket a szerkesztőben mentheted.','Pick a layout to try on the dock. Save custom designs in the editor.')+'</p>')+grid(box(t('Kijelző','Display'),'<div class=preview>'+canvas+'</div>'+wrap(btn(t('Szerkesztés','Edit'),"load(cfg.Player)"),act('Mini','mini'))),box(t('Részletek','Details'),row(t('Nézet','View'),`<select onchange="send('view',+this.value)">${opts([t('Grafikus','Graphic'),t('Klasszikus','Classic'),t('Két sor','Two lines')],cfg.view)}</select>`)+toggle('browserMusic',t('YouTube Music ikon böngészőhöz','Browser as YouTube Music'),1)+toggle('remaining',t('Hátralévő idő','Remaining time'),4)+toggle('showCover',t('Borító','Cover art'),2)+(cfg.showCover?toggle('largeArt',t('Nagy borító','Large cover'),3):'')))
+case 'idle':return box(t('Üresjárati képernyők','Idle screens'),tiles(['Minimal','Orbit','Matrix','Space','Retro',t('Időjárás','Weather'),t('Rendszer','System'),t('Saját','Custom')],cfg.Idle,'set',['E823','E81E','E756','E734','E823','E706','E9D9','E91B']))+grid(box(t('Váltogatás','Rotation'),toggle('clockOn',t('Üresjárati kijelző','Idle display'),0)+toggle('Rotate',t('Automatikus váltás','Auto rotation'))+field('Seconds',t('Időköz (mp)','Interval (s)'),6,3600)+wrap(test('idle'))),box(t('Tartalom','Content'),field('City',t('Város','City'),0,80)+'<p>Open-Meteo · '+t('A megadott városra keres rá.','Looks up the city you enter.')+' <span id=weather></span></p>'+field('Caption',t('Felirat','Caption'))+wrap(act('PNG / GIF','file','badge'),cfg.badge?act(t('Kép törlése','Clear image'),'clear','badge'):'')))+night()
+case 'boot':return box(t('Indítási animáció','Startup animation'),tiles(['Orbit','Warp','Rain','Glitch','Black Hole','Lightning','Terminal','Particles','Signature',...(cfg.boot?['GIF']:[])],cfg.Scene,'set',['E81E','E945','E9C4','E8AB','E91F','E945','E756','E734','E929','E91B']))+grid(box(t('Személyre szabás','Customize'),field('Name',t('Név','Name'),0,24)+field('Length',t('Hossz (ms)','Length (ms)'),1001,30000)+toggle('Intro',t('Lejátszás indításkor','Play on launch'))+toggle('Shuffle',t('Véletlenszerű','Shuffle'))),box(t('Előnézet','Preview'),'<div class=preview>'+canvas+'</div>'+wrap(act(t('Lejátszás','Replay'),'boot','','prime'),act(t('GIF betöltése','Import GIF'),'file','boot'))+'<p>12 MB · 300 '+t('képkocka','frames')+'</p>'))
+case 'alerts':return alerts()
+case 'gaming':return game()
+case 'edit':return '<div class=studio>'+editor()+'</div>'
+
+case 'settings':return restoreBox()+night()+settings()+(cfg.Stars.length?box(t('Mentett számok','Saved tracks'),wrap(...cfg.Stars.map((x,i)=>btn(esc(x)+'  ×',"send('unstar',cfg.Stars["+i+"])")))):'')
+}}
+function alerts(){
+ const entries=[
+ ['AlertPause',t('Szünet','Pause'),t('Szünet','Paused')],
+ ['AlertResume',t('Folytatás','Resume'),t('Lejátszás','Playing')],
+ ['Bluetooth',t('Csatlakozás','Connected'),'BT + Arctis'],
+ ['BtDisconnected',t('Leválasztás','Disconnected'),'BT − Arctis']]
+
+
+ const line=([key,label,msg])=>'<div class="alertLine">'+toggle(key,label)+act(ico('E768'),'notice',msg,'tryAlert')+'</div>'
+ const group=(title,icon,i)=>box(ico(icon)+title,entries.slice(i,i+2).map(line).join('')+(i===2?'<p id=bt></p><p id=connected></p>':''))
+ let master=box('Dynamic Island',toggle('Island',t('Értesítések engedélyezése','Enable notifications'))+toggle('Quiet',t('Némítás játék közben','Mute during games'))+'<p>'+t('A ▶ gombbal kikapcsolt jelzést is kipróbálhatsz. Számváltáskor nincs értesítés.','Use ▶ to preview even disabled alerts. Track changes stay silent.')+'</p>')
+ let monitor='<div class="preview">'+canvas+'</div>'
+ let other=box('Discord',toggle('Discord',t('Híváskor átadás a GG-nek','Hand over to GG during calls'))+'<p id=bridge></p>'+wrap(act(t('Kézi váltás','Toggle manually'),'discord')))
+ return '<div class=alertsTop>'+master+monitor+'</div>'+grid(group(t('Lejátszás','Playback'),'E8D6',0),group('Bluetooth','headset',2))+other
+}
+function night(){return box(t('Éjszakai mód','Night mode'),toggle('Night',t('Automatikus éjszakai mód','Automatic night mode'))+wrap(field('From',t('Kezdés','From'),1,23),field('To',t('Vége','Until'),1,23),test('night'))+(cfg.From===cfg.To?'<p>'+t('Azonos kezdés és befejezés esetén nincs éjszakai időszak.','Matching start and end times disable the schedule.')+'</p>':''))}
+function game(){
+let a=['FPS',t('Játékidő','Time'),'GPU',...state.designs.map(d=>d.Name)]
+return box('Gaming',toggle('Gaming',t('Automatikus játékprofil','Auto game profiles'))+toggle('Quiet',t('Értesítések elnémítása játék közben','Mute alerts in games'))+'<p id=game></p><p>'+t('Az FPS-hez az RTSS mérési adatai szükségesek.','FPS requires RTSS data.')+'</p>'+wrap(test('game')))+box(t('Játékprofilok','Game profiles'),Object.entries(cfg.Games).map(([k,v],i)=>row(esc(k),`<div class=line><select onchange="send('game',+this.value,Object.keys(cfg.Games)[${i}])">${opts(a,v)}</select>${btn('×',`send('game',-1,Object.keys(cfg.Games)[${i}])`)}</div>`)).join('')+wrap('<input placeholder="game.exe" id=process>',`<select id=layout>${opts(a,0)}</select>`,btn('+ '+t('Hozzáadás','Add'),"send('game',+$('layout').value,$('process').value)",'prime')))
+}
+function settings(){
+let actions=['gpu','panel','play','next','idle','star','off']
+return grid(box(t('Megjelenés','Appearance'),row('Language',btn(cfg.English?'Magyar':'English',"send('set',!cfg.English,'English')"))+wrap(...colors.map((c,i)=>`<button style="border-radius:50%;height:34px;width:34px;background:${c};border:3px solid ${cfg.Accent==i?'white':'transparent'}" onclick="send('set',${i},'Accent')"></button>`))+toggle('Shift',t('OLED képponteltolás','OLED pixel shift'))+toggle('Updates',t('GitHub-kiadások keresése indításkor','Check GitHub releases at startup'))+'<p id=update></p>'),box(t('Gyorsbillentyű','Shortcut'),row('Ctrl + Alt +',`<select onchange="send('set',this.selectedOptions[0].text,'Key')">${opts([...'ABCDEFGHIJKLMNOPQRSTUVWXYZ'],cfg.Key.charCodeAt(0)-65)}</select>`)+row(t('Művelet','Action'),`<select onchange="send('set',['gpu','panel','play','next','idle','star','off'][+this.value],'Action')">${opts(['GPU','NovaTrack','Play / Pause',t('Következő','Next'),t('Üresjárat','Idle'),'★','OLED'],actions.indexOf(cfg.Action))}</select>`)+'<p>'+(cfg.hot?'✓':t('Foglalt kombináció','Shortcut in use'))+'</p>'))+box(t('Beállítások és profilok','Settings and profiles'),wrap(act('Export JSON','file','export'),act('Import JSON','file','import'))+'<p>'+t('A fájl a kedvenc számok címeit, a várost és a képeket is tartalmazza.','Includes favorite titles, city and images.')+'</p>')+box('NovaTrack 2.0  ·  '+t('Újdonságok','Changelog'),'<p>'+t('Új vezérlőpult, OLED-szerkesztő, játékprofilok, Bluetooth-jelzések, éjszakai mód, nyolc üresjárati nézet és GIF-indítás.','New dashboard, OLED editor, game profiles, Bluetooth alerts, night mode, eight idle screens and GIF startup.')+'</p>')
+}
+let pixels='0'.repeat(64),painting=false,brush=1
+const symbols=['E8D6','headset','E768','E769','E892','E893','E734','E7FC','E945','EA8F','E823','moon','E706','E9D9','E91F','E9CA','E80F','E923','layers','E756']
+function raster(path){
+ const c=document.createElement('canvas');c.width=c.height=16
+ let g=c.getContext('2d');g.scale(2/3,2/3);g.lineWidth=2;g.lineJoin=g.lineCap='round'
+ g.stroke(new Path2D(glyphs[path]))
+ const data=g.getImageData(0,0,16,16).data
+ return Array.from({length:64},(_,i)=>{
+ let n=0;for(let j=0;j<4;j++)n=n*2+(data[i*16+j*4+3]>99?1:0)
+ return n.toString(16)
+ }).join('')
+}
+const builtin=symbols.map(raster)
+function drawPixels(c,data,grid=false){
+ const g=c.getContext('2d'),d=c.width/16
+ g.fillStyle=grid?'#293240':'#11151d';g.fillRect(0,0,c.width,c.height)
+ for(let i=0;i<256;i++){
+ g.fillStyle=parseInt(data[i>>2],16)&(8>>(i%4))?'white':'#11151d'
+ g.fillRect(i%16*d,(i>>4)*d,d-(grid?1:0),d-(grid?1:0))
+ }
+}
+function selectIcon(data){pixels=data;drawPixels($('pixels'),pixels,true)
+ for(const b of document.querySelectorAll('#library button[data-bits]'))b.classList.toggle('sel',b.dataset.bits===pixels)
+ $('eraseIcon').hidden=!cfg.Icons.includes(data)
+ $('saveIcon').disabled=cfg.Icons.includes(data)||!/[1-9a-f]/i.test(data)||cfg.Icons.length>=48
+ $('useIcon').disabled=!/[1-9a-f]/i.test(data)
+}
+function libraryList(){
+ function list(a){return a.map((v,i)=>'<button data-bits="'+v+'" aria-label="'+t('Ikon ','Icon ')+(i+1)+'" onclick="selectIcon(this.dataset.bits)"><canvas width=32 height=32></canvas></button>').join('')}
+ $('gallery').innerHTML=list(builtin)
+ $('userIcons').innerHTML=list(cfg.Icons)
+ for(let c of document.querySelectorAll('#library button canvas'))drawPixels(c,c.parentNode.dataset.bits)
+ selectIcon(pixels)
+}
+function openIcons(adding=false){
+ const old=adding?null:draft.Layers[idx]
+ const d=$('library');d.dataset.adding=adding?'yes':'no'
+ d.innerHTML='<header><h2>'+t('Ikonkönyvtár','Icon library')+'</h2>'+btn('×',"$('library').close()")+'</header><div class=iconbody><section><b>'+t('Beépített ikonok','Built-in icons')+'</b><div id=gallery></div><b>'+t('Saját ikonok','My icons')+'</b><div id=userIcons></div><p>'+t('Válassz ikont, vagy rajzolj a rácson. A világos pontokra kattintva törölhetsz.','Choose an icon or draw on the grid. Click a lit pixel to erase it.')+'</p></section><section><canvas id=pixels width=240 height=240></canvas>'+wrap(btn(t('Üres rács','Clear grid'),"selectIcon('0'.repeat(64))"),'<button id=saveIcon onclick="send(&quot;addIcon&quot;,pixels)">'+t('Mentés','Save')+'</button>','<button id=eraseIcon onclick="send(&quot;removeIcon&quot;,pixels)">'+t('Törlés','Delete')+'</button>')+'</section></div><div class=wrap><button id=useIcon class=prime onclick="applyIcon()">'+(old?.Type=='icon'?t('Ikon cseréje','Replace icon'):t('Ikon hozzáadása','Add icon'))+'</button></div>'
+ pixels=old?.Style=='pixel'&&/^[a-f0-9]{64}$/i.test(old.Text)?old.Text:builtin[0]
+ libraryList();d.showModal()
+ const c=$('pixels')
+ function paint(e,first){
+ let r=c.getBoundingClientRect(),x=Math.floor(16*(e.clientX-r.left)/r.width),y=Math.floor(16*(e.clientY-r.top)/r.height)
+ if(x<0||x>=16||y<0||y>=16)return
+ let i=y*16+x,j=i>>2,n=parseInt(pixels[j],16),mask=8>>(i%4)
+ if(first)brush=!(n&mask)
+ selectIcon(pixels.slice(0,j)+(brush?n|mask:n&~mask).toString(16)+pixels.slice(j+1))
+ }
+ c.onpointerdown=e=>{c.setPointerCapture(e.pointerId);painting=true;paint(e,true)}
+ c.onpointermove=e=>{if(painting)paint(e,false)}
+ c.onlostpointercapture=c.onpointerup=c.onpointercancel=()=>painting=false
+}
+function applyIcon(){
+ let l=draft.Layers[idx]
+ if(l?.Type!='icon'||$('library').dataset.adding=='yes'){
+ if(draft.Layers.length>=20){$('useIcon').textContent=t('Legfeljebb 20 elem','20 layer limit');return}
+ idx=draft.Layers.length;l={Type:'icon',X:2,Y:2,Width:20,Size:20,Font:'Regular'};draft.Layers.push(l)
+ }
+ l.Style='pixel';l.Text=pixels
+ $('library').close();commit();render()
+}
+function undoBtn(){
+ return '<button class="undo" title="Ctrl + Z" onclick="send(&quot;undo&quot;)" '+(!state.undo?'disabled':'')+'>'+ico('E72C')+'<span>'+t('Visszavonás','Undo')+'</span></button>'
+}
+function restoreBox(){
+ return box(t('Beállítások kezelése','Manage settings'),'<p>'+t('A visszavonás az app bezárásáig érhető el.','Undo is available until you quit the app.')+'</p>'+wrap(undoBtn(),btn(t('Alaphelyzetbe állítás','Restore defaults'),'resetDialog()')))
+}
+function resetDialog(){
+ let d=$('resetDialog')
+ d.innerHTML='<h2>'+t('Visszaállítod az alapbeállításokat?','Restore default settings?')+'</h2><p>'+t('Az időzítés, a játékprofilok, a megjelenés és a többi beállítás visszaáll. A neved, az ikonjaid, a képeid, a mentett címek és a saját elrendezéseid megmaradnak.','Schedules, game profiles, appearance and other settings will reset. Your name, icons, images, saved tracks and layouts will be kept.')+'</p>'+wrap(btn(t('Mégse','Cancel'),"$('resetDialog').close()"),btn(t('Visszaállítás','Reset'),"$('resetDialog').close();send('reset')",'prime'))
+ d.showModal()
+}
+
+function load(n){idx=0;send('load',n)}
+function commit(){send('draft',{Name:draft.Name,Layers:draft.Layers})}
+function change(k,v){draft.Layers[idx][k]=v;commit();outline()}
+function outline(){
+if(!$('outline'))return
+let l=draft.Layers[idx];$('outline').hidden=!l;if(l)Object.assign($('outline').style,{left:l.X/1.28+'%',top:l.Y/.64+'%',width:l.Width/1.28+'%',height:l.Size/.64+'%'})
+}
+const kinds=['title','artist','time','bar','icon','text','image','clock','gpu','fps','source'],fonts=['Regular','Bold','Mono','Retro']
+function add(){
+if($("kind").value=="4"){openIcons(true);return}
+if(draft.Layers.length>=20)return
+let Type=kinds[+$('kind').value];idx=draft.Layers.length;draft.Layers.push({Type,Text:Type=='icon'?'♫':'NovaTrack',X:0,Y:0,Width:Type=='icon'?24:100,Size:Type=='bar'?4:Type=='image'?48:15,Font:'Regular'});commit();render()
+}
+function editor(){
+let l=draft.Layers[idx],a=t(['Cím','Előadó','Idő','Idővonal','Ikon','Szöveg','Kép','Óra','GPU','FPS','Forrás'],kinds)
+return box(t('Élő előnézet','Live preview'),`<div class=edit><canvas id=design tabindex=0 width=128 height=64></canvas><div class=outline id=outline></div></div><p>${t("Húzd az elemeket a helyükre. A nyílbillentyűkkel képpontonként mozgathatod őket.","Drag elements into place. Use the arrow keys for one-pixel adjustments.")}</p>`+wrap(`<select onchange="load(+this.value)">${slot===-5?'<option selected disabled>'+t('Piszkozat','Draft')+'</option>':''}${opts(titles(),slot+4)}</select><input maxlength=40 value="${esc(draft.Name)}" onchange="draft.Name=this.value.trim()||'Studio';commit()">`,btn(t('Mentés újként','Save as new'),"send('save',-1)",'prime'),slot>=0?btn(t('Mentés','Save'),"send('save',slot)"):'',slot>=0?btn(t('Törlés','Delete'),"send('delete',slot);idx=0"):''))+grid(box(t('Elemek','Layers'),wrap(`<select id=kind>${opts(a,0)}</select>`,btn('+ '+t('Hozzáadás','Add'),'add()'))+wrap(...draft.Layers.map((x,i)=>btn(esc(a[kinds.indexOf(x.Type)]||'?')+' '+(i+1),`idx=${i};render()`,idx==i?'sel':'')))+wrap(btn(ico('E91B')+t('Ikonkönyvtár','Icon library'),'openIcons()','prime'),act('PNG / GIF','file','image'),act('Export JSON','file','exportlayout'),btn('Import JSON',"idx=0;send('file','importlayout')"))),box(t('Tulajdonságok','Properties'),l?wrap(...['X','Y','Width','Size'].map((k,i)=>`<label>${['X','Y',t('Szélesség','Width'),t('Méret','Size')][i]} <input id="p${k}" type=number min=${[0,0,1,4][i]} max=${[127,63,128,64][i]} value=${l[k]} onchange="if(this.checkValidity())change('${k}',+this.value)"></label>`),`<select onchange="change('Font',fonts[+this.value])">${opts(fonts,fonts.indexOf(l.Font))}</select>`,l.Style=='pixel'?btn(t('Ikon cseréje','Change icon'),'openIcons()'):['text','icon'].includes(l.Type)?`<input value="${esc(l.Text)}" maxlength=100 oninput="change('Text',this.value)">`:'',btn(t('Eltávolítás','Remove'),"draft.Layers.splice(idx,1);idx=0;commit();render()")):''))
+}
+function wire(){
+let c=$('design');if(!c)return;outline()
+function point(e){let r=c.getBoundingClientRect();return [Math.floor((e.clientX-r.left)*128/r.width),Math.floor((e.clientY-r.top)*64/r.height)]}
+c.onkeydown=e=>{
+ let l=draft.Layers[idx]
+ if(!l||!e.key.startsWith('Arrow'))return
+ e.preventDefault()
+ l.X=Math.max(0,Math.min(127,l.X+(e.key=='ArrowRight')-(e.key=='ArrowLeft')))
+ l.Y=Math.max(0,Math.min(63,l.Y+(e.key=='ArrowDown')-(e.key=='ArrowUp')))
+ $('pX').value=l.X;$('pY').value=l.Y;outline();commit()
+}
+c.onpointerdown=e=>{
+let [x,y]=point(e),hit=l=>l&&x>=l.X&&x<l.X+l.Width&&y>=l.Y&&y<l.Y+l.Size
+if(!hit(draft.Layers[idx])||draft.Layers[idx]?.Type=='image')idx=draft.Layers.findLastIndex(hit)
+if(idx<0){idx=0;return}
+let l=draft.Layers[idx];drag=[x-l.X,y-l.Y];c.setPointerCapture(e.pointerId);outline()
+}
+c.onpointermove=e=>{if(!drag)return;let [x,y]=point(e),l=draft.Layers[idx];l.X=Math.max(0,Math.min(127,x-drag[0]));l.Y=Math.max(0,Math.min(63,y-drag[1]));outline();commit()}
+c.onpointercancel=c.onpointerup=()=>{drag=null;render();$("design")?.focus({preventScroll:true})}
+}
+const colors=['#76efcd','#bb99ff','#70b8ff','#ff737f','#ffae62']
+function render(){
+let scroll=render.last==page?document.querySelector('main')?.scrollTop||0:0;render.last=page
+document.body.style.setProperty('--a',colors[cfg.Accent])
+let n=nav();$("app").dataset.page=page
+$('app').innerHTML=state.full?'<div class=full>'+canvas+'</div>':state.mini?'<div class=mini>'+music()+`<div class=line style="position:absolute;right:13px;bottom:15px">${act(ico('E718'),'pin','',pin?'sel':'')}${act(ico('E740'),'mini')}</div></div>`:`${side(n)}<main><article><header><div><h1>${n[page][1]}</h1></div><div class=line>${page=="settings"?"":undoBtn()}${act(ico('E923')+' '+t('Minilejátszó','Mini player'),'mini')}${act(ico('E740'),'full')}</div></header>${['gaming','idle'].includes(page)?'<div class="preview" style="margin-bottom:16px;width:210px">'+canvas+'</div>':''}${content()}<div class=wrap id=tools></div></article></main>`
+wire();improve();refresh();if(document.querySelector('main'))document.querySelector('main').scrollTop=scroll
+}
+function draw(id,b){
+let c=$(id);if(!c)return
+let g=c.getContext('2d');g.clearRect(0,0,128,64);if(!b)return
+let a=atob(b);g.fillStyle='white'
+for(let j=0;j<a.length;j++)for(let k=0;k<8;k++)if(a.charCodeAt(j)&(128>>k))g.fillRect(j%16*8+k,j>>4,1,1)
+}
+function refresh(){
+let l=live;if(!l.live)return
+draw('oled',l.bits);draw('design',l.edit)
+txt('usb',l.stats.Usb?t('Csatlakoztatva','Connected'):t('Nincs kapcsolat','Offline'))
+txt('screen',(l.bound?'GameSense':'GG offline')+'   /   '+(cfg.English?({'Indítás':'Startup','Lejátszó':'Playing','Szünet':'Paused','Óra':'Clock','Kapcsolódás':'Connecting','Gyári kijelző':'Default screen','Szöveges nézet':'Text view'}[l.screenName]||l.screenName):l.screenName))
+txt('title',l.title||t('Nincs lejátszás','Nothing playing'));txt('time',l.time)
+txt('artist',l.title?l.artist+'   ·   '+(l.paused?t('Szünet','Paused'):(cfg.English?({'Böngésző':'Browser','Lejátszó':'Player'}[l.source]||l.source):l.source)):t('Indíts zenét egy lejátszóban','Start music in a player'))
+txt('stats','GPU '+l.GPU+'   ·   CPU '+l.stats.Cpu+'   ·   RAM '+l.stats.Ram)
+txt('game',(l.gameName?l.gameName+' · '+l.RunTime:t('Nincs aktív játék','No game active'))+'   /   '+l.stats.Fps+' FPS   ·   GPU '+l.stats.Load+'   ·   VRAM '+l.stats.Vram)
+txt('connected',l.connected?t('Kapcsolódva · ','Connected · ')+l.connected:'')
+txt('bt',l.btStatus||(l.watch?t('A Windows által észlelt kapcsolatok.','Connections detected by Windows.'):t('Nem elérhető','Unavailable')))
+txt('weather',l.weather+(l.temp!=null?' '+l.temp+'°C':''));txt('update',l.updateInfo);txt('bridge',l.bridge?'GG Discord ✓':'GG Discord —')
+if($('pct')){$('pct').style.width=l.pct+'%';$('fav').innerHTML=ico(l.star?'E735':'E734');$('fav').disabled=!l.title;$('m1').innerHTML=ico(l.title&&!l.paused?'E769':'E768');l.buttons.forEach((v,i)=>$('m'+i).disabled=!v)}
+if($('tools')){
+let html=(l.trial?act(t('Próba vége','End test'),'test'):'')+(l.off?act('OLED on','off'):'')+(l.mute?act(t('Némítás vége','Unmute'),'mute'):'')+(l.sleep?btn('◷ '+Math.ceil(l.sleep/60)+' min ×',"send('sleep',0)"):'')
+if($('tools').dataset.html!==html){$('tools').innerHTML=html;$('tools').dataset.html=html}
+}}
+chrome.webview.addEventListener('message',e=>{
+let d=e.data
+if(d.live){live=d;refresh();return}
+if(d.error){txt('toast',d.error);$('toast').hidden=false;clearTimeout(errTimer);errTimer=setTimeout(()=>$('toast').hidden=true,3200);return}
+if('pin'in d){pin=d.pin;render();return}
+if(!state.mini&&d.mini)pin=true
+state=d;cfg=d.cfg;draft=d.draft;page=d.page;slot=d.draftSlot;drag=null;if(idx>=draft.Layers.length)idx=0;render();if($("library").open)libraryList()
+})
+onkeydown=e=>{if(!e.shiftKey&&e.ctrlKey&&e.key.toLowerCase()=="z"&&!e.target.matches("input,textarea")&&!document.querySelector("dialog[open]")){e.preventDefault();if(state.undo)send("undo");return}if(e.key=='Escape'&&state.full)send('full')}
+send('ready')
+</script>

@@ -2,7 +2,7 @@ using System.Drawing.Text;
 using System.Drawing.Drawing2D;
 
 static partial class Oled {
-    public static int[] Special(int h,long elapsed,string name,int? temperature,bool preview=false){
+    public static int[] Special(int h,long elapsed,string name,int? temperature,bool preview=false,int scene=0){
         using var img=new Bitmap(128,h);
         using var g=Graphics.FromImage(img);
         g.Clear(Color.Black);g.TextRenderingHint=TextRenderingHint.SingleBitPerPixelGridFit;
@@ -15,7 +15,7 @@ static partial class Oled {
             g.DrawString(s,font,white,x-width/2,y,fmt);
         }
         if(elapsed>=0){
-            Launch(g,h,elapsed,name);
+            if(scene==0)Launch(g,h,elapsed,name);else AlternateLaunch(g,h,elapsed,name,scene);
         }else{
             int mid=h/2-1;
             Center("GPU",13,mid-10,23);

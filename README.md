@@ -1,52 +1,98 @@
-# NovaTrack
+# NovaTrack Studio
 
-See what’s playing on the OLED display of your SteelSeries Arctis Nova Pro Wireless base station. NovaTrack shows the track title, artist, and playback progress using media information shared with Windows. It works with desktop and browser players that publish this information, including Spotify and YouTube Music.
+**A Windows companion for the SteelSeries Arctis Nova Pro Wireless OLED base station.**
 
-![OLED preview with battery indicators, USB-1, and Night Ride by NovaTrack at 2:28 of 3:37](docs/player.png)
+Show the current song, artist and timeline on your dock. Choose one of four layouts or build your own in the OLED editor. NovaTrack reads media sessions from Windows, so Spotify, YouTube Music and compatible desktop and browser players can share the same display.
 
-*Illustrative preview. The base station controls the top status bar. NovaTrack draws the player below it.*
+[**Download for Windows x64**](https://github.com/chriisbajnok/NovaTrack/releases/latest) · [Installation](#installation) · [Preview gallery](#preview-gallery) · [Build from source](#build-from-source)
 
-## Install
+[![NovaTrack Studio home page with a live dock preview, media controls and quick settings](docs/home.png)](docs/home.png)
 
-1. Install [SteelSeries GG](https://steelseries.com/gg) and the [.NET 10 Desktop Runtime for Windows x64](https://dotnet.microsoft.com/download/dotnet/10). NovaTrack targets 64-bit Windows 10 version 2004 or later.
-2. Download the Windows ZIP from the [latest release](https://github.com/chriisbajnok/NovaTrack/releases/latest). Extract it to a folder where you can save settings.
-3. Connect the base station, start SteelSeries GG, then run **NovaTrack.exe**. The executable is unsigned.
+## Installation
 
-Left-click the system tray icon to open the control panel. Right-click it for playback controls, display options, and **Exit**. Closing the panel keeps NovaTrack running. To launch it at sign-in, place a shortcut to NovaTrack.exe in the folder opened by pressing **Win + R** and entering `shell:startup`.
+1. Use 64-bit Windows 10 version 2004 or later, or Windows 11. Install [SteelSeries GG](https://steelseries.com/gg), the [.NET 10 Desktop Runtime for Windows x64](https://dotnet.microsoft.com/download/dotnet/10.0) and the [Microsoft Edge WebView2 Runtime](https://developer.microsoft.com/microsoft-edge/webview2/) if missing.
+2. Extract **NovaTrack-2.0.0-win-x64.zip** to a writable folder. The executable is unsigned.
+3. Connect the base station, start GG, then run **NovaTrack.exe**. Left-click the tray icon to open Studio. Right-click for playback controls and display profiles.
+4. Start a track. The title appears when the player shares media information with Windows. Use **Player** to select a layout and **OLED editor** to customize it.
 
-## Customize the display
+Closing the window keeps the app in the system tray. Choose **Exit** from the tray to quit. To start at sign-in, press **Win + R**, open `shell:startup` and add a shortcut to the executable.
 
-| Feature | How it works |
+**Upgrading from 1.x?** Exit NovaTrack from the tray, back up your existing folder, then replace the executable. Keep your settings files. New installations open in English.
+
+## Preview gallery
+
+Select any screenshot to view it at full size. The screenshots use demo track, Bluetooth and performance data.
+
+### On the dock
+
+![Illustration of the dock status bar and the original NovaTrack player](docs/player.png)
+
+The base station controls the top status bar. NovaTrack draws the content below it through the local GameSense interface. The app runs on the PC and leaves the dock firmware unchanged.
+
+[![Focus, Vinyl and Split players at 64, 52, 48 and 40 pixels high](docs/layouts.png)](docs/layouts.png)
+
+From left to right, **Focus** centers the title, **Vinyl** adds a rotating record, and **Split** shows the source and clock. Each row previews a different display height.
+
+### Startup animations
+
+| Orbit | Particles | Terminal |
+| :---: | :---: | :---: |
+| ![Orbit animation](docs/orbit.gif) | ![Particles animation](docs/particles.gif) | ![Terminal animation](docs/terminal.gif) |
+
+These four-second loops use the app’s OLED renderer. Set your own name and animation duration, shuffle nine scenes or import a GIF.
+
+### Inside Studio
+
+| Player layouts | Idle screens |
 | --- | --- |
-| Player | Choose **Graphical player**, **Classic**, or **Two lines without progress bar** from the tray menu. Use **Test display** to check the connection. |
-| Cover art | Choose **Show cover art in graphical view** for a monochrome thumbnail. Turn off **Large cover art** to make more room for text. |
-| Source icons | If Windows identifies YouTube Music only as a browser, **Use YouTube Music icon for browsers** applies that icon to all browser playback. |
-| Startup animation | Enter up to 14 characters in the panel and select **Replay** to preview the 7.6-second animation. |
-| Idle clock | After 12 seconds on the pause screen, the graphical view switches to the clock. Disable **Show clock when idle** to return control to the base station instead. |
-| OLED pixel shift | Moves the graphic by up to one pixel each minute to distribute wear. This cannot guarantee protection against burn-in. |
+| [![Vinyl player and layout selector](docs/player-settings.png)](docs/player-settings.png) | [![Orbit clock and eight idle screen choices](docs/idle.png)](docs/idle.png) |
+| **OLED editor** | **Icon library** |
+| [![Drag layers and adjust their positions](docs/editor.png)](docs/editor.png) | [![Edit an icon on the pixel grid](docs/icons.png)](docs/icons.png) |
+| **Startup settings** | **Notifications** |
+| [![Select a startup scene](docs/boot.png)](docs/boot.png) | [![Pause, resume and Bluetooth alerts](docs/alerts.png)](docs/alerts.png) |
+| **Gaming profiles** | **Mini player** |
+| [![Per-game FPS, time and GPU layouts](docs/gaming.png)](docs/gaming.png) | [![Compact playback window](docs/mini.png)](docs/mini.png) |
 
-Playback commands depend on the active player. Unsupported commands appear dimmed. During track changes, NovaTrack keeps the previous title visible for up to two seconds, or four seconds after a skip from the tray. Selecting **Pause** directly bypasses this delay.
+<details>
+<summary>Show the system tray menu</summary>
 
-## GPU temperature
+![Tray menu with playback, profiles, timers and night mode](docs/menu.png)
 
-Press **Ctrl + Alt + G** or select **Show GPU on dock** to display the first NVIDIA GPU’s temperature for 15 seconds. Repeat to return early. A dash means no reading is available. If idle rotation is enabled, the clock appears for 13 seconds and the GPU temperature for seven.
+</details>
 
-**Show GPU with dial** is experimental and off by default. In volume mode, turn the dial down one step and back up, then repeat quickly. This briefly changes the actual volume and requires the dock to report each step over USB. It does not work in ChatMix mode.
+## Make it yours
 
-## Discord
+- **Player** supports elapsed or remaining time. Cover art is optional in the original graphical layout. The browser icon override applies to all browser playback.
+- **OLED editor** lets you drag layers, use the arrow keys for one-pixel adjustments and save or share layouts as JSON. Choose from 20 built-in icons or draw your own. Image imports support up to 12 MB and 300 frames, subject to decoded image limits.
+- **Idle screens** include clocks, Matrix, Space, weather, system stats and custom artwork. The graphical player switches to idle after 12 seconds on pause. Night mode uses a simplified display on a schedule.
+- **Notifications** can be enabled separately for pause, resume and Bluetooth connections or disconnections. Track changes stay silent. A phone paired directly with the headset may be invisible to Windows.
+- **Gaming** switches profiles by process name. FPS requires data from RivaTuner Statistics Server. GPU readings require a compatible NVIDIA driver. A dash indicates missing data. Press **Ctrl + Alt + G** to show GPU temperature for 15 seconds, or change the shortcut in Settings.
+- **Discord** can hand the screen to the official Discord integration in GG during calls. Enable it under **GG → Engine → Apps → Discord**. NovaTrack checks for an active Discord microphone session without recording audio. Listen-only calls may go undetected.
+- **Settings** includes import, export, reset and up to 20 in-session undo steps. Use **Ctrl + Z** outside text fields.
 
-Configure OLED notifications in **SteelSeries GG → Engine → Apps → Discord**. NovaTrack can give GG control of the display during a call. GG handles speaker names and other notifications. If no alert is active, the dock may show its standard screen.
+## Troubleshooting and privacy
 
-Automatic handoff checks whether Discord has an active Windows microphone session. A microphone test may trigger it, and listen-only calls may go undetected. NovaTrack does not record audio. Use **Switch to Discord** or **Back to NovaTrack** for manual control.
+If the dock stays blank, confirm GG is running and open **Display → Test (10s)** from the tray. Check that the display is not blanked or handed to Discord. If the timeline or playback controls are missing, check whether your player exposes them to Windows.
+
+Settings and a recovery copy are stored beside the executable. A full export may include your city, saved titles and images. To share only a layout, export it from the OLED editor. Weather uses [Open-Meteo](https://open-meteo.com/) when you enter a city. Optional release checks contact GitHub.
 
 ## Build from source
 
-Install the .NET 10 SDK on Windows. From the repository root, run the following command in PowerShell.
+Install the .NET 10 SDK on Windows and run these commands from the repository root in PowerShell.
 
 ```powershell
 dotnet publish .\src\NovaTrack.csproj -c Release -o .\work\publish -p:DebugType=None
+.\work\publish\NovaTrack.exe --panel
 ```
 
-Run `work\publish\NovaTrack.exe` to start the app. Use `--live-test` from a writable test directory to check playback transitions and render sample OLED frames.
+For offline rendering and UI checks, use a separate writable test directory. The Studio test writes demo screenshots and animated GIFs there.
 
-NovaTrack is an independent project. It uses the local GameSense interface and does not modify the dock firmware. Settings are stored alongside the executable. Third-party notices are in [notices](notices).
+```powershell
+Set-Location .\work\publish
+foreach ($test in '--live-test', '--regression', '--menu-test', '--studio-test') {
+    $run = Start-Process .\NovaTrack.exe -ArgumentList $test -PassThru -Wait
+    if ($run.ExitCode -ne 0) { throw "$test failed" }
+}
+```
+
+NovaTrack is an independent project. See [third-party notices](notices).

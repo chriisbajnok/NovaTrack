@@ -69,7 +69,10 @@ static partial class Oled {
                     if(Math.Sin(a)>0||x*x+y*y>r*r*1.35)Dot(64+x,cy+y);
                 }
             }
-            Star(64,cy,1+(int)(5*Ease((t-2.1)/.4)));
+            if(t>=1.15&&t<2.1){
+                g.FillEllipse(Brushes.Black,54,cy-9,20,18);
+                Identity.Mark(g,56,cy-6);
+            }else Star(64,cy,1+(int)(5*Ease((t-2.1)/.4)));
         }
         if(t>=2.45){
             double reveal=Ease((t-2.45)/1.22),outro=Ease((t-6.48)/.88);
@@ -96,4 +99,3 @@ static partial class Oled {
         }
     }
 }
-

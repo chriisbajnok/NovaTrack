@@ -8,8 +8,6 @@ partial class Nova {
     readonly ToolStripMenuItem prevButton=new("⏮   Previous track"), playButton=new("▶   Play"),
         nextButton=new("⏭   Next track"), stopButton=new("■   Stop");
     void AddControls(ContextMenuStrip menu){
-        menu.Items.Add(new ToolStripSeparator());
-        menu.Items.AddRange(new ToolStripItem[]{prevButton,playButton,nextButton,stopButton,new ToolStripSeparator()});
         prevButton.Click+=async (_,_)=>await ControlPlayer(-1);
         playButton.Click+=async (_,_)=>await ControlPlayer(0);
         nextButton.Click+=async (_,_)=>await ControlPlayer(1);
