@@ -11,17 +11,29 @@ Show the current song, artist and timeline on your dock. Choose one of four layo
 ## Installation
 
 1. Use 64-bit Windows 10 version 2004 or later, or Windows 11. Install [SteelSeries GG](https://steelseries.com/gg), the [.NET 10 Desktop Runtime for Windows x64](https://dotnet.microsoft.com/download/dotnet/10.0) and the [Microsoft Edge WebView2 Runtime](https://developer.microsoft.com/microsoft-edge/webview2/) if missing.
-2. Extract **NovaTrack-2.0.0-win-x64.zip** to a writable folder. The executable is unsigned.
+2. Extract **NovaTrack-2.1.0-win-x64.zip** to a writable folder. The executable is unsigned.
 3. Connect the base station, start GG, then run **NovaTrack.exe**. Left-click the tray icon to open Studio. Right-click for playback controls and display profiles.
 4. Start a track. The title appears when the player shares media information with Windows. Use **Player** to select a layout and **OLED editor** to customize it.
 
-Closing the window keeps the app in the system tray. Choose **Exit** from the tray to quit. To start at sign-in, press **Win + R**, open `shell:startup` and add a shortcut to the executable.
+Closing the window keeps the app in the system tray. Choose **Exit** from the tray to quit. To start at sign-in, enable **Settings → Start at sign-in**.
 
-**Upgrading from 1.x?** Exit NovaTrack from the tray, back up your existing folder, then replace the executable. Keep your settings files. New installations open in English.
+**Upgrading?** Exit NovaTrack from the tray, back up your existing folder, then replace the executable. Keep your settings files. New installations open in English.
 
 ## Preview gallery
 
-Select any screenshot to view it at full size. The screenshots use demo track, Bluetooth and performance data.
+Select any screenshot to view it at full size. The screenshots use demo track, battery, Bluetooth and performance data.
+
+### Headset battery
+
+Open **Home → Device details** to switch between the headset and the base station. The ring tracks the headset battery only. The spare battery is excluded. Enable **Settings → Battery level on tray icon** to replace the logo with a number. This is off by default. Low battery notifications are independent.
+
+NovaTrack reads the [base station’s USB status report](https://github.com/Sapd/HeadsetControl/blob/master/lib/devices/steelseries_arctis_nova_pro_wireless.hpp) every 30 seconds when connected. The dock reports a level from 0 to 8. NovaTrack drops fractional percentage points, so 5/8 displays as 62%. This is an estimate. A missing reading appears as a dash.
+
+| Headset | Live dock preview |
+| --- | --- |
+| [![Battery detail](docs/power.png)](docs/power.png) | [![Base station](docs/station.png)](docs/station.png) |
+| **Settings** | **Purple accent** |
+| [![Appearance and tray settings](docs/theme.png)](docs/theme.png) | [![Alternative accent](docs/violet.png)](docs/violet.png) |
 
 ### On the dock
 
@@ -68,7 +80,7 @@ These four-second loops use the app’s OLED renderer. Set your own name and ani
 - **Notifications** can be enabled separately for pause, resume and Bluetooth connections or disconnections. Track changes stay silent. A phone paired directly with the headset may be invisible to Windows.
 - **Gaming** switches profiles by process name. FPS requires data from RivaTuner Statistics Server. GPU readings require a compatible NVIDIA driver. A dash indicates missing data. Press **Ctrl + Alt + G** to show GPU temperature for 15 seconds, or change the shortcut in Settings.
 - **Discord** can hand the screen to the official Discord integration in GG during calls. Enable it under **GG → Engine → Apps → Discord**. NovaTrack checks for an active Discord microphone session without recording audio. Listen-only calls may go undetected.
-- **Settings** includes import, export, reset and up to 20 in-session undo steps. Use **Ctrl + Z** outside text fields.
+- **Settings** lets you change the accent color, disable animations, and choose whether the mini player stays on top. It includes import, export, reset and up to 20 in-session undo steps. Use **Ctrl + Z** outside text fields.
 
 ## Troubleshooting and privacy
 

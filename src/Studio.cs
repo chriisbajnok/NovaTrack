@@ -51,6 +51,9 @@ partial class Options : System.Text.Json.Serialization.IJsonOnDeserialized {
     public int Seconds{get;set;}=30;
     public int Length{get;set;}=7600;
     public bool Shuffle{get;set;}
+    public bool Motion{get;set;}=true;
+    public bool MiniTop{get;set;}=true;
+    public bool Neon{get;set;}=true;
     public int Accent{get;set;}
     public bool English{get;set;}=true;
     public bool Updates{get;set;}
@@ -107,7 +110,7 @@ static partial class Oled {
             if((f[j*64/h*16+u/8]&(128>>(u%8)))!=0)g.FillRectangle(Brushes.White,x+i,y+j,1,1);
         }
     }
-    public static int[] Design(int h,Layout layout,long ms,string title,string artist,string time,double progress,bool paused,string gpu,string fps,string source){
+    public static int[] Design(int h,Layout layout,long ms,string title,string artist,string time,double progress,bool paused,string gpu,string fps,string source,string battery="—"){
         return Paint(h,g=>{
             foreach(var l in layout.Layers){
                 int y=l.Y*h/64,size=Math.Max(3,l.Size*h/64);
@@ -127,7 +130,7 @@ static partial class Oled {
                     g.DrawLine(Pens.White,l.X,y+size/2,l.X+l.Width-1,y+size/2);
                     g.FillRectangle(Brushes.White,l.X,y,(int)(l.Width*progress),size);continue;
                 }
-                var text=l.Type switch{"title"=>title,"artist"=>artist,"time"=>time,"clock"=>DateTime.Now.ToString("HH:mm"),"gpu"=>gpu,"fps"=>fps,"source"=>source,"icon"=>paused?"Ⅱ":l.Text,_=>l.Text};
+                var text=l.Type switch{"battery"=>battery,"title"=>title,"artist"=>artist,"time"=>time,"clock"=>DateTime.Now.ToString("HH:mm"),"gpu"=>gpu,"fps"=>fps,"source"=>source,"icon"=>paused?"Ⅱ":l.Text,_=>l.Text};
                 string face=l.Type=="icon"?"Segoe UI Symbol":l.Font=="Mono"?"Consolas":l.Font=="Retro"?"Courier New":"Segoe UI";
                 if(l.Type is "title" or "artist" or "text"){
                     using var font=new Font(face,Math.Max(7,size),l.Font=="Bold"?FontStyle.Bold:FontStyle.Regular,GraphicsUnit.Pixel);

@@ -131,12 +131,12 @@ partial class Nova {
     async void Updates(){
         try{
             using var req=new HttpRequestMessage(HttpMethod.Get,"https://api.github.com/repos/chriisbajnok/NovaTrack/releases/latest");
-            req.Headers.UserAgent.ParseAdd("NovaTrack/2.0");
+            req.Headers.UserAgent.ParseAdd("NovaTrack/2.1");
             using var res=await http.SendAsync(req);
             if(!res.IsSuccessStatusCode){updateInfo=res.StatusCode==System.Net.HttpStatusCode.NotFound?T("Nincs kiadás","No release"):T("Nem elérhető","Unavailable");return;}
             using var doc=JsonDocument.Parse(await res.Content.ReadAsStringAsync());
             string tag=doc.RootElement.GetProperty("tag_name").GetString();
-            updateInfo=Version.TryParse(tag.TrimStart('v','V'),out var v)&&v>new Version(2,0,0,0)?T("Frissítés","Update")+" "+tag:T("Legutóbbi kiadás","Latest release")+" "+tag;
+            updateInfo=Version.TryParse(tag.TrimStart('v','V'),out var v)&&v>typeof(Nova).Assembly.GetName().Version?T("Frissítés","Update")+" "+tag:T("Legutóbbi kiadás","Latest release")+" "+tag;
         }catch{updateInfo=T("Nem elérhető","Unavailable");}
     }
 }

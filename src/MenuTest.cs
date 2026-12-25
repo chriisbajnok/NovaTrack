@@ -2,7 +2,7 @@ using System.Drawing.Imaging;
 partial class Nova {
     static void MenuTest(){
         var n=new Nova();n.timer.Stop();n.tray.Visible=false;
-        n.song=new Song("Night Ride","NOVATRACK");
+        n.charge=HeadsetCharge.Read();n.song=new Song("Night Ride","NOVATRACK");
         n.readings=new(49,true,false);
         n.prevButton.Enabled=n.playButton.Enabled=n.nextButton.Enabled=n.stopButton.Enabled=true;
         var menu=n.tray.ContextMenuStrip;

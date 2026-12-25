@@ -41,7 +41,7 @@ partial class Nova {
             regularBounds=regularMax?panel.RestoreBounds:panel.Bounds;
         }
         panel.WindowState=FormWindowState.Normal;
-        mini=!mini;panel.TopMost=mini;
+        mini=!mini;panel.TopMost=mini&&settings.MiniTop;
         panel.MinimumSize=mini?new Size(360,168):new Size(810,590);
         if(mini)panel.ClientSize=new Size(420,146);
         else{panel.Bounds=regularBounds;if(regularMax)panel.WindowState=FormWindowState.Maximized;}
@@ -57,6 +57,7 @@ partial class Nova {
         if(panel!=null&&!panel.IsDisposed){if(panel.WindowState==FormWindowState.Minimized)panel.WindowState=full?FormWindowState.Maximized:FormWindowState.Normal;panel.Show();panel.Activate();return;}
         panel=new StudioWindow{Text="NovaTrack Studio",Icon=Identity.AppIcon,BackColor=Color.FromArgb(12,16,23),StartPosition=FormStartPosition.CenterScreen,ClientSize=new Size(1100,750),MinimumSize=new Size(810,590)};
         var form=panel;
+        ((StudioWindow)form).Theme(settings.Neon);
         var ui=web=new WebView2{Dock=DockStyle.Fill,DefaultBackgroundColor=form.BackColor};
         form.Controls.Add(ui);
         var refresh=new System.Windows.Forms.Timer{Interval=170};
@@ -70,6 +71,17 @@ partial class Nova {
                 core.Settings.AreDefaultContextMenusEnabled=false;core.Settings.AreDevToolsEnabled=false;
                 core.Settings.IsStatusBarEnabled=false;
                 core.NewWindowRequested+=(_,e)=>e.Handled=true;
+                const string artRoot="https://assets.novatrack.invalid/";
+                core.AddWebResourceRequestedFilter(artRoot+"*", CoreWebView2WebResourceContext.Image);
+                core.WebResourceRequested+=(_,e)=>{
+                    var name=e.Request.Uri switch {
+                        artRoot+"headset.png"=>"headset.png",
+                        artRoot+"dock.png"=>"dock.png",
+                        _=>null
+                    };
+                    if(name!=null)e.Response=env.CreateWebResourceResponse(
+                        typeof(Nova).Assembly.GetManifestResourceStream(name),200,"OK","Content-Type: image/png");
+                };
                 bool firstPage=true;core.NavigationStarting+=(_,e)=>{e.Cancel=!firstPage;firstPage=false;};
                 core.WebMessageReceived+=(_,e)=>{if(e.Source=="about:blank")Message(e.WebMessageAsJson);};
                 using var reader=new StreamReader(typeof(Nova).Assembly.GetManifestResourceStream("ui"));
@@ -87,19 +99,34 @@ partial class Nova {
     }
     static string Bits(int[] data)=>data==null?"":Convert.ToBase64String(Array.ConvertAll(data,n=>(byte)n));
     static object Bare(Layout l)=>new{l.Name,l.Layers,has=l.Image!=null};
+    static string StartupLink=>Path.Combine(Environment.GetFolderPath(Environment.SpecialFolder.Startup),"NovaTrack.lnk");
+    static void ToggleStartup(){
+        dynamic shell=Activator.CreateInstance(Type.GetTypeFromProgID("WScript.Shell"));
+        dynamic link=shell.CreateShortcut(StartupLink);
+        if(File.Exists(StartupLink)){
+            if(!string.Equals(link.TargetPath,Application.ExecutablePath,StringComparison.OrdinalIgnoreCase))throw new IOException();
+            File.Delete(StartupLink);
+        }else{
+            link.TargetPath=Application.ExecutablePath;
+            link.WorkingDirectory=AppContext.BaseDirectory;
+            link.Save();
+        }
+    }
     void Sync(){
         Remember();
+        if(!testingUi&&!closing)UpdateChargeIcon();
         if(!ready)return;
         if(settings.SaveFailed)SendUi(new{error=T("A mentés sikertelen. A módosítás csak az alkalmazás bezárásáig él.","Save failed. Changes will last only for this session.")});
         var o=settings;
+        if(panel is StudioWindow studio)studio.Theme(o.Neon);
         SendUi(new{page,mini,full,undo=history.Count,draftSlot,draft=Bare(draft),presets=Enumerable.Range(0,4).Select(i=>Bare(Preset(i))),designs=o.Designs.Select(Bare),
-            cfg=new{o.Name,o.Scene,o.Intro,o.Rotate,o.Discord,o.Shift,o.Island,o.Bluetooth,o.BtDisconnected,o.AlertPause,o.AlertResume,o.Icons,o.Night,o.From,o.To,o.Idle,o.Seconds,o.Length,o.Shuffle,o.Accent,o.English,o.Updates,o.Gaming,o.Quiet,o.City,o.Caption,o.Key,o.Action,o.Games,o.Player,o.Stars,boot=o.Boot!=null,badge=o.Badge!=null,view,clockOn,browserMusic,showCover,largeArt,remaining,hot=shortcut?.Active==true}});
+            cfg=new{o.Motion,o.MiniTop,startup=File.Exists(StartupLink),o.TrayCharge,o.LowCharge,o.Name,o.Scene,o.Intro,o.Rotate,o.Discord,o.Shift,o.Island,o.Bluetooth,o.BtDisconnected,o.AlertPause,o.AlertResume,o.Icons,o.Night,o.From,o.To,o.Idle,o.Seconds,o.Length,o.Shuffle,o.Neon,o.Accent,o.English,o.Updates,o.Gaming,o.Quiet,o.City,o.Caption,o.Key,o.Action,o.Games,o.Player,o.Stars,boot=o.Boot!=null,badge=o.Badge!=null,view,clockOn,browserMusic,showCover,largeArt,remaining,hot=shortcut?.Active==true}});
         Push();
     }
     void Push(){
         if(!ready||closing)return;
         double pos=Math.Clamp(position+(Now-anchor)*speed/1000d,0,duration);
-        SendUi(new{live=true,bits=Bits(previewPixels),edit=editing?Bits(Design(64,draft)):"",screenName,bound,stats,GPU,gameName,RunTime,weather,temp,btStatus,connected=testingUi?"":ConnectedNames(),updateInfo=settings.Updates?updateInfo:"",watch=watches.Count,paused,title=song?.Title,artist=song?.Artist,source,star=settings.Stars.Contains(StarName),time=song!=null&&duration>0?Clock(pos)+" / "+Clock(duration):"",pct=duration>0?100*pos/duration:0,
+        SendUi(new{live=true,charge,bits=Bits(previewPixels),edit=editing?Bits(Design(64,draft)):"",screenName,bound,stats,GPU,gameName,RunTime,weather,temp,btStatus,connected=testingUi?"":ConnectedNames(),updateInfo=settings.Updates?updateInfo:"",watch=watches.Count,paused,title=song?.Title,artist=song?.Artist,source,star=settings.Stars.Contains(StarName),time=song!=null&&duration>0?Clock(pos)+" / "+Clock(duration):"",pct=duration>0?100*pos/duration:0,
         sleep=Math.Max(0,(sleepEnd-Now+999)/1000),mute=Now<muteEnd,off=Now<offEnd,trial=Testing,released,bridge=readings.Bridge,buttons=new[]{prevButton,playButton,nextButton,stopButton}.Select(b=>b.Enabled)});
     }
     void ToggleNight(){
@@ -175,6 +202,7 @@ partial class Nova {
                     if(!settings.Icons.Contains(s))settings.Icons.Add(s);
                     settings.Save();break;
                 case "removeIcon":settings.Icons.Remove(s);settings.Save();break;
+                case "startup":if(!testingUi)ToggleStartup();break;
                 case "night":ToggleNight();return;
                 case "set":Config(m.GetProperty("key").GetString(),val);break;
                 case "check":

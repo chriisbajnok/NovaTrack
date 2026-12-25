@@ -12,9 +12,10 @@ partial class Nova {
     bool Testing=>Now<trialEnd;
     bool InGame=>Testing?trial=="game":settings.Gaming&&gameName!="";
     bool NightTime=>Testing?trial=="night":settings.Night&&settings.From!=settings.To&&(settings.From<settings.To?DateTime.Now.Hour>=settings.From&&DateTime.Now.Hour<settings.To:DateTime.Now.Hour>=settings.From||DateTime.Now.Hour<settings.To);
-    enum Alert { Preview, Pause, Resume, Connected, Disconnected }
+    enum Alert { Preview, Pause, Resume, Connected, Disconnected, Battery }
     Alert activeAlert;
     bool Allowed(Alert kind)=>kind==Alert.Preview||settings.Island&&Now>=muteEnd&&!(InGame&&settings.Quiet)&&(kind switch{
+        Alert.Battery=>settings.LowCharge,
         Alert.Pause=>settings.AlertPause,
         Alert.Resume=>settings.AlertResume,
         Alert.Connected=>settings.Bluetooth,
@@ -41,7 +42,7 @@ partial class Nova {
     int[] Design(int h,Layout l,bool example=false){
         bool mock=example||song==null;
         double pos=Math.Clamp(position+(Now-anchor)*speed/1000d,0,duration);
-        return Oled.Design(h,l,Math.Max(0,Now-Math.Max(start,layoutStart)),mock?"Midnight Drive":song.Title,mock?"NovaTrack":song.Artist,mock?"1:24 / 3:40":duration>0?(remaining?"-"+Clock(Math.Ceiling(duration-pos)):Clock(pos))+" / "+Clock(duration):"LIVE",mock?.38:duration>0?pos/duration:0,!mock&&paused,GPU,FPS,mock?"Music":BuildDisplay(song).Source);
+        return Oled.Design(h,l,Math.Max(0,Now-Math.Max(start,layoutStart)),mock?"Midnight Drive":song.Title,mock?"NovaTrack":song.Artist,mock?"1:24 / 3:40":duration>0?(remaining?"-"+Clock(Math.Ceiling(duration-pos)):Clock(pos))+" / "+Clock(duration):"LIVE",mock?.38:duration>0?pos/duration:0,!mock&&paused,GPU,FPS,mock?"Music":BuildDisplay(song).Source,charge.Label);
     }
     int IdleId=>settings.Rotate&&!Testing?(int)(Now/(settings.Seconds*1000)%8):settings.Idle;
     async Task<bool> Modes(Song track){
@@ -60,7 +61,7 @@ partial class Nova {
         int[] Frame(int h){
             if(blank)return new int[h*16];
             if(InGame){
-                if(gameLayout>=3&&gameLayout-3<settings.Designs.Count)return Oled.Design(h,settings.Designs[gameLayout-3],Now,gameName,stats.Load,RunTime,0,false,GPU,FPS,"Gaming");
+                if(gameLayout>=3&&gameLayout-3<settings.Designs.Count)return Oled.Design(h,settings.Designs[gameLayout-3],Now,gameName,stats.Load,RunTime,0,false,GPU,FPS,"Gaming",charge.Label);
                 return Oled.GameFrame(h,gameLayout,gameName==""?"Gaming":gameName,RunTime,FPS,stats.Load,stats.Vram,GPU);
             }
             if(night)return Oled.NightFrame(h,idle||song==null?null:Scroll(song.Title,19,Now-start),Now);

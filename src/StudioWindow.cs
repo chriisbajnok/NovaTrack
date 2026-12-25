@@ -6,7 +6,13 @@ sealed class StudioWindow : Form {
     static extern int DwmSetWindowAttribute(IntPtr hwnd,int attr,ref int value,int size);
 
     const int Dark=20,Border=34,Caption=35,TextColor=36;
-    const int Bar=0x191310;
+    bool neon;
+    public void Theme(bool enabled){
+        if(neon==enabled)return;
+        neon=enabled;
+        BackColor=neon?Color.FromArgb(12,13,14):Color.FromArgb(12,16,23);
+        ApplyChrome();
+    }
     public bool DarkCaption{get;private set;}
     [DllImport("user32.dll")]static extern bool PrintWindow(IntPtr hwnd,IntPtr hdc,uint flags);
     public void CaptureBar(){
@@ -19,7 +25,7 @@ sealed class StudioWindow : Form {
     void ApplyChrome(){
         if(!IsHandleCreated||!OperatingSystem.IsWindowsVersionAtLeast(10,0,19041))return;
         void Set(int attr,int value)=>DwmSetWindowAttribute(Handle,attr,ref value,4);
-        Set(Dark,1);int bar=Bar;DarkCaption=DwmSetWindowAttribute(Handle,Caption,ref bar,4)==0;Set(Border,0x382F28);Set(TextColor,0xEBDDD5);
+        Set(Dark,1);int bar=neon?0x0F0E0D:0x191310;DarkCaption=DwmSetWindowAttribute(Handle,Caption,ref bar,4)==0;Set(Border,neon?0x302E2B:0x382F28);Set(TextColor,0xEBDDD5);
     }
     protected override void OnHandleCreated(EventArgs e){base.OnHandleCreated(e);ApplyChrome();}
     protected override void WndProc(ref Message m){

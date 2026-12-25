@@ -16,9 +16,13 @@ partial class Nova {
         }catch{tray.ShowBalloonTip(2000,"NovaTrack","Clipboard unavailable",ToolTipIcon.Warning);}
     }
     sealed class NightMenu:ToolStripProfessionalRenderer {
-        public static readonly Color Bg=Color.FromArgb(17,23,32),Mint=Color.FromArgb(107,239,201),
+        static readonly int[] NeonColors={0x39FFD0,0xBF91FF,0x4DC3FF,0xFF586D,0xFFAC50};
+        public Color Bg=>owner.settings.Neon?Color.FromArgb(15,16,17):Color.FromArgb(17,23,32);
+        public Color Mint=>owner.settings.Neon?Color.FromArgb(255,Color.FromArgb(NeonColors[owner.settings.Accent])):Color.FromArgb(107,239,201);
+        public static readonly Color
             White=Color.FromArgb(238,244,251),Muted=Color.FromArgb(161,178,196),Line=Color.FromArgb(44,55,69);
-        public NightMenu(){RoundedEdges=false;}
+        readonly Nova owner;
+        public NightMenu(Nova app){owner=app;RoundedEdges=false;}
         protected override void OnRenderToolStripBackground(ToolStripRenderEventArgs e)=>e.Graphics.Clear(Bg);
         protected override void OnRenderImageMargin(ToolStripRenderEventArgs e){}
         protected override void OnRenderToolStripBorder(ToolStripRenderEventArgs e){
@@ -34,7 +38,7 @@ partial class Nova {
         protected override void OnRenderMenuItemBackground(ToolStripItemRenderEventArgs e){
             if(!e.Item.Selected||!e.Item.Enabled)return;
             var g=e.Graphics;g.SmoothingMode=SmoothingMode.AntiAlias;
-            using var b=new SolidBrush(Color.FromArgb(33,48,59));
+            using var b=new SolidBrush(owner.settings.Neon?Color.FromArgb(28,Mint):Color.FromArgb(33,48,59));
             using var path=GraphicsPathFor(e.Item.Width,e.Item.Height);
             g.FillPath(b,path);
         }
@@ -60,7 +64,8 @@ partial class Nova {
             if(item.Tag as string=="brand"){
                 e.Graphics.DrawIcon(Identity.AppIcon,new Rectangle(15,(h-24)/2,24,24));
                 using var bold=new Font("Segoe UI",11,FontStyle.Bold);
-                TextRenderer.DrawText(e.Graphics,"NovaTrack",bold,new Rectangle(45,0,w-85,h),White,flags);
+                TextRenderer.DrawText(e.Graphics,"NovaTrack",bold,new Rectangle(45,0,110,h),White,flags);
+                TextRenderer.DrawText(e.Graphics,owner.BatterySummary,item.Font,new Rectangle(150,0,w-190,h),owner.charge.Steps<=2&&owner.charge.State=="wireless"?Color.Orange:Mint,flags|TextFormatFlags.Right);
                 Glyph(e.Graphics,"\uE8A7",w-38,h,Mint);return;
             }
             if(item is ToolStripMenuItem { HasDropDownItems:true })Glyph(e.Graphics,"\uE76C",w-38,h,Muted);
@@ -75,11 +80,11 @@ partial class Nova {
     }
     void QuickMenu(ContextMenuStrip menu,ToolStripMenuItem big,ToolStripMenuItem[] choices){
         var browser=browserItem;
-        var renderer=new NightMenu();
+        var renderer=new NightMenu(this);
         var font=new Font("Segoe UI",10);
         int width=318;
         void Skin(ToolStripDropDownMenu m){
-            m.Font=font;m.BackColor=NightMenu.Bg;m.ForeColor=NightMenu.White;
+            m.Font=font;m.BackColor=renderer.Bg;m.ForeColor=NightMenu.White;
             m.Renderer=renderer;m.ShowImageMargin=false;m.ShowCheckMargin=false;
             m.Padding=new Padding(3,5,3,5);
             m.MinimumSize=new Size(width+6,0);m.MaximumSize=new Size(width+6,0);
@@ -91,11 +96,11 @@ partial class Nova {
         }
         ToolStripMenuItem Add(string text,string glyph,Action run,int height=35)=>Row(menu,new ToolStripMenuItem(text,null,(_,_)=>run()),glyph,height);
         void Rule(ToolStripDropDownMenu host)=>host.Items.Add(new ToolStripSeparator{AutoSize=false,Size=new Size(width,9)});
-        Add("Open NovaTrack","brand",OpenPanel,42);
+        var heading=Add("Open NovaTrack","brand",OpenPanel,42);
         Rule(menu);
         var playing=Row(menu,new ToolStripMenuItem("Copy track",null,(_,_)=>CopySong()),this,58);
         playing.ToolTipText="Copy artist and title";
-        var strip=new FlowLayoutPanel{Size=new Size(width-8,48),WrapContents=false,Padding=new Padding(4,3,0,0),BackColor=NightMenu.Bg};
+        var strip=new FlowLayoutPanel{Size=new Size(width-8,48),WrapContents=false,Padding=new Padding(4,3,0,0),BackColor=renderer.Bg};
         var media=new[]{prevButton,playButton,nextButton,stopButton};
         var glyphs=new[]{"\uE892","\uE768","\uE893","\uE71A"};
         var buttons=new List<Button>();
@@ -148,6 +153,7 @@ partial class Nova {
         Rule(menu);
         var exit=Add("Kilépés","\uE7E8",()=>Quit(this,EventArgs.Empty));
         void UpdateMenu(){
+            strip.BackColor=renderer.Bg;
             playing.Enabled=song!=null;
             playing.AccessibleName=song==null?"Nothing playing":song.Title+" "+song.Artist+" · Copy track";
             gpu.Text=Now<gpuUntil?"Vissza a lejátszóhoz":"GPU-hőmérséklet    "+Readings.Degrees(readings.Gpu);
@@ -155,8 +161,9 @@ partial class Nova {
             for(int i=0;i<4;i++){
                 var b=buttons[i];b.Enabled=media[i].Enabled;
                 b.Text=i==1&&!paused&&song!=null?"\uE769":glyphs[i];
-                b.BackColor=i==1&&b.Enabled?NightMenu.Mint:Color.FromArgb(32,42,55);
-                b.ForeColor=i==1&&b.Enabled?NightMenu.Bg:NightMenu.White;
+                b.FlatAppearance.MouseOverBackColor=i==1?ControlPaint.Light(renderer.Mint):NightMenu.Line;
+                b.BackColor=i==1&&b.Enabled?renderer.Mint:settings.Neon?Color.FromArgb(37,39,41):Color.FromArgb(32,42,55);
+                b.ForeColor=i==1&&b.Enabled?renderer.Bg:NightMenu.White;
                 string label=media[i].Text.Split("   ").Last();
                 if(b.AccessibleName!=label){b.AccessibleName=label;tips.SetToolTip(b,label);}
             }
@@ -172,7 +179,7 @@ partial class Nova {
             if(settings.English){gpu.Text=Now<gpuUntil?"Back to player":"GPU    "+GPU;rest.Text=Resting?"Resume   "+RestTime:"Default display for 15 min";}
             nightSwitch.Checked=settings.Night;
             nightSwitch.Text=T("Éjszakai mód","Night mode")+"    ·    "+(settings.Night?T("Automatikus","Auto"):T("Ki","Off"));
-            playing.Invalidate();
+            heading.Invalidate();playing.Invalidate();
         }
         var update=new System.Windows.Forms.Timer{Interval=500};
         update.Tick+=(_,_)=>UpdateMenu();

@@ -6,7 +6,7 @@ partial class Nova {
             Application.Idle-=Run;
             try{
                 // Use deterministic demo data for screenshots.
-                n.stats=new Stats("12%","38%","24%","2.1 GB","144",true);
+                n.charge=new("wireless",5);n.stats=new Stats("12%","38%","24%","2.1 GB","144",true);
                 n.readings=new(53,true,false);n.source="YouTube Music";
                 n.song=new("Night Ride","NovaTrack");n.duration=220;n.position=84;n.bound=true;n.screenName="Player";n.settings.Name="NovaTrack";n.prevButton.Enabled=n.nextButton.Enabled=n.playButton.Enabled=n.stopButton.Enabled=true;
                                 n.previewPixels=Oled.Render(64,n.song.Title,n.song.Artist,"1:24","3:40",84d/220,1800,display:new Display(n.source,false));
@@ -59,7 +59,28 @@ partial class Nova {
                     await Task.Delay(500);
                     using var file=File.Create(name+".png");await core.CapturePreviewAsync(CoreWebView2CapturePreviewImageFormat.Png,file);
                 }
-                if(await core.ExecuteScriptAsync("Object.keys(nav()).includes('stars')")!="false")throw new Exception("Favorites tab");await Shot("home");((StudioWindow)n.panel).CaptureBar();
+                if(await core.ExecuteScriptAsync("Object.keys(nav()).includes('stars')")!="false")throw new Exception("Favorites tab");await Shot("home");
+                await core.ExecuteScriptAsync("go('settings')");
+                await Shot("theme");
+                await core.ExecuteScriptAsync("send('set',false,'Motion')");
+                await Task.Delay(180);
+                if(n.settings.Motion||await core.ExecuteScriptAsync("document.body.classList.contains('still')")!="true")throw new Exception("Motion setting");
+                await core.ExecuteScriptAsync("send('set',true,'Motion')");
+                await Task.Delay(180);
+                foreach(bool enabled in new[]{false,true}){
+                    await core.ExecuteScriptAsync("document.querySelector('.box .switch').click()");
+                    await Task.Delay(250);
+                    if(n.settings.Neon!=enabled||Options.Load().Neon!=enabled||await core.ExecuteScriptAsync("document.body.classList.contains('neon')")!=(enabled?"true":"false"))throw new Exception("Neon preference");
+                }
+                await core.ExecuteScriptAsync("go('home');send('set',1,'Accent')");await Shot("violet");
+                await core.ExecuteScriptAsync("send('set',0,'Accent')");await Task.Delay(250);
+                await core.ExecuteScriptAsync("openPower()");await Shot("power");
+                await core.ExecuteScriptAsync("selectDevice(true)");await Shot("station");
+                await core.ExecuteScriptAsync("selectDevice(false);$('powerDialog').close()");
+                if(await core.ExecuteScriptAsync("(()=>{const sidebar=document.querySelector('aside');go('player');go('idle');go('home');return sidebar===document.querySelector('aside')&&sidebar.querySelector('.sel').dataset.nav==='home'&&!!$('powerBadge')})()")!="true")throw new Exception("Rapid page switch");
+                n.panel.ClientSize=new Size(810,590);
+                await core.ExecuteScriptAsync("openPower()");await Shot("powerSmall");
+                await core.ExecuteScriptAsync("$('powerDialog').close()");n.panel.ClientSize=new Size(1100,750);((StudioWindow)n.panel).CaptureBar();
                 if(!((StudioWindow)n.panel).DarkCaption)throw new Exception("DWM caption");
                 foreach(bool expected in new[]{true,false}){
                     await core.ExecuteScriptAsync("document.querySelector('#nightSwitch').click()");

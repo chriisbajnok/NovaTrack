@@ -159,7 +159,7 @@ partial class Nova : ApplicationContext {
     static readonly Song sample=new("NovaTrack","OLED test");
     void State(string s){
         status.Text=s.Replace("&","&&");
-        tray.Text="NovaTrack • "+(s.Length>46?s[..46]+"…":s);
+        tray.Text="NovaTrack • "+BatterySummary+" • "+(s.Length>46?s[..46]+"…":s);
     }
     void PlaybackNotice(Song old,bool wasPaused){
         if(old==null||old!=song||holding||wasPaused==paused)return;
@@ -167,7 +167,7 @@ partial class Nova : ApplicationContext {
     }
     async void Tick(object sender,EventArgs args){
         if(closing)return;
-        Pulse();if(openPanel.WaitOne(0))OpenPanel();
+        Pulse();PollCharge();ChargeWarning();if(openPanel.WaitOne(0))OpenPanel();
 
         if(!sensing&&Now>=nextSensor)Sensors();
         if(busy)return;
@@ -195,7 +195,7 @@ partial class Nova : ApplicationContext {
         closing=true;timer.Stop();
         while(busy)await Task.Delay(50);
 
-        foreach(var w in watches)try{w.Stop();}catch{}shortcut?.Dispose();openPanel.Dispose();panel?.Dispose();ClearArt();tray.Dispose();ExitThread();
+        foreach(var w in watches)try{w.Stop();}catch{}shortcut?.Dispose();openPanel.Dispose();panel?.Dispose();ClearArt();tray.Dispose();chargeIcon?.Dispose();ExitThread();
     }
     ToolStripMenuItem clockItem,remainingItem,artItem;
     Nova(){
@@ -256,6 +256,7 @@ partial class Nova : ApplicationContext {
                 File.WriteAllText("modes.txt",string.Join(", ",passed));
             }).GetAwaiter().GetResult();return;
         }
+        if(args.Contains("--charge-test")){ChargeTest();return;}
         if(args.Contains("--regression")){Regression();return;}
         if(args.Contains("--studio-test")){StudioTest();return;}if(args.Contains("--menu-test")){MenuTest();return;}
         if(args.Contains("--dock-check")){
